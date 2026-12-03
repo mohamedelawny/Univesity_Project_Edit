@@ -1449,6 +1449,17 @@
         }
       }
 
+      @media (max-width: 680px) {
+        .mesh-stage {
+          height: 300px;
+        }
+
+        .mesh-svg {
+          width: 100%;
+          max-width: none;
+        }
+      }
+
       /* Ambient Background Orbs */
       .ambient-bg {
         position: fixed;
@@ -2179,6 +2190,44 @@
       .mesh-svg {
         width: 100%;
         height: 100%;
+        touch-action: none;
+        user-select: none;
+      }
+
+      #meshCanvas {
+        transform-box: fill-box;
+        transform-origin: center;
+        transition: transform 0.08s linear;
+      }
+
+      .mesh-viewport-controls {
+        position: absolute;
+        z-index: 5;
+        right: 0.75rem;
+        bottom: 0.75rem;
+        display: flex;
+        gap: 0.35rem;
+      }
+
+      .mesh-viewport-btn {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        background: var(--bg-card);
+        color: var(--text-primary);
+        box-shadow: var(--shadow-card);
+        cursor: pointer;
+        font:
+          700 1rem/1 "Plus Jakarta Sans",
+          sans-serif;
+        backdrop-filter: blur(10px);
+      }
+
+      .mesh-viewport-btn:hover {
+        border-color: var(--border-glow);
       }
 
       .mesh-link {
@@ -2575,6 +2624,17 @@
             rgba(var(--motion-secondary-rgb), 0.08),
             transparent 60%
           );
+      }
+
+      @media (max-width: 680px) {
+        .mesh-stage {
+          height: 300px;
+        }
+
+        .mesh-svg {
+          width: 100%;
+          max-width: none;
+        }
       }
 
       .mesh-node-g circle {
@@ -3554,255 +3614,289 @@
                 </div>
                 <div class="mesh-stage">
                   <svg class="mesh-svg" viewBox="0 0 600 340">
-                    <line
-                      x1="300"
-                      y1="50"
-                      x2="170"
-                      y2="150"
-                      class="mesh-link"
-                    />
-                    <line
-                      x1="300"
-                      y1="50"
-                      x2="430"
-                      y2="150"
-                      class="mesh-link"
-                    />
-                    <line
-                      x1="170"
-                      y1="150"
-                      x2="90"
-                      y2="270"
-                      class="mesh-link"
-                    />
-                    <line
-                      x1="170"
-                      y1="150"
-                      x2="240"
-                      y2="270"
-                      class="mesh-link"
-                    />
-                    <line
-                      x1="430"
-                      y1="150"
-                      x2="360"
-                      y2="270"
-                      class="mesh-link"
-                    />
-                    <line
-                      x1="430"
-                      y1="150"
-                      x2="510"
-                      y2="270"
-                      class="mesh-link"
-                      style="stroke: var(--accent-gold)"
-                    />
-
-                    <g
-                      class="mesh-node-g"
-                      onclick="
-                        selectMeshNode(
-                          'ROOT-PI5',
-                          'Raspberry Pi 5 + ESP32 Root',
-                          '0 Hops',
-                          '-32 dBm',
-                          'AC Main Power',
-                        )
-                      "
-                    >
-                      <circle
-                        cx="300"
-                        cy="50"
-                        r="24"
-                        fill="var(--accent-violet)"
+                    <g id="meshCanvas">
+                      <line
+                        x1="300"
+                        y1="50"
+                        x2="170"
+                        y2="150"
+                        class="mesh-link"
                       />
-                      <text
-                        x="300"
-                        y="55"
-                        text-anchor="middle"
-                        fill="#fff"
-                        font-size="11"
-                        font-weight="bold"
-                      >
-                        ROOT
-                      </text>
-                    </g>
-
-                    <g
-                      class="mesh-node-g"
-                      onclick="
-                        selectMeshNode(
-                          'NODE-01',
-                          'Main Centrifugal Pump #1',
-                          '1 Hop (Relay)',
-                          '-54 dBm',
-                          'LiPo 92%',
-                        )
-                      "
-                    >
-                      <circle
-                        cx="170"
-                        cy="150"
-                        r="20"
-                        fill="var(--accent-cyan)"
+                      <line
+                        x1="300"
+                        y1="50"
+                        x2="430"
+                        y2="150"
+                        class="mesh-link"
                       />
-                      <text
-                        x="170"
-                        y="154"
-                        text-anchor="middle"
-                        fill="#FFFDF9"
-                        font-size="10"
-                        font-weight="bold"
-                      >
-                        N-01
-                      </text>
-                    </g>
-
-                    <g
-                      class="mesh-node-g"
-                      onclick="
-                        selectMeshNode(
-                          'NODE-02',
-                          'HVAC Industrial Chiller',
-                          '1 Hop (Relay)',
-                          '-58 dBm',
-                          'LiPo 88%',
-                        )
-                      "
-                    >
-                      <circle
-                        cx="430"
-                        cy="150"
-                        r="20"
-                        fill="var(--accent-cyan)"
+                      <line
+                        x1="170"
+                        y1="150"
+                        x2="90"
+                        y2="270"
+                        class="mesh-link"
                       />
-                      <text
-                        x="430"
-                        y="154"
-                        text-anchor="middle"
-                        fill="#FFFDF9"
-                        font-size="10"
-                        font-weight="bold"
-                      >
-                        N-02
-                      </text>
-                    </g>
-
-                    <g
-                      class="mesh-node-g"
-                      onclick="
-                        selectMeshNode(
-                          'NODE-03',
-                          'Conveyor Gearbox A',
-                          '2 Hops (Leaf)',
-                          '-64 dBm',
-                          'LiPo 81%',
-                        )
-                      "
-                    >
-                      <circle
-                        cx="90"
-                        cy="270"
-                        r="18"
-                        fill="var(--accent-emerald)"
+                      <line
+                        x1="170"
+                        y1="150"
+                        x2="240"
+                        y2="270"
+                        class="mesh-link"
                       />
-                      <text
-                        x="90"
-                        y="274"
-                        text-anchor="middle"
-                        fill="#fff"
-                        font-size="10"
-                        font-weight="bold"
-                      >
-                        N-03
-                      </text>
-                    </g>
-
-                    <g
-                      class="mesh-node-g"
-                      onclick="
-                        selectMeshNode(
-                          'NODE-04',
-                          'Rotary Air Compressor',
-                          '2 Hops (Leaf)',
-                          '-67 dBm',
-                          'LiPo 79%',
-                        )
-                      "
-                    >
-                      <circle
-                        cx="240"
-                        cy="270"
-                        r="18"
-                        fill="var(--accent-emerald)"
+                      <line
+                        x1="430"
+                        y1="150"
+                        x2="360"
+                        y2="270"
+                        class="mesh-link"
                       />
-                      <text
-                        x="240"
-                        y="274"
-                        text-anchor="middle"
-                        fill="#fff"
-                        font-size="10"
-                        font-weight="bold"
-                      >
-                        N-04
-                      </text>
-                    </g>
-
-                    <g
-                      class="mesh-node-g"
-                      onclick="
-                        selectMeshNode(
-                          'NODE-05',
-                          'Hydraulic Press Motor',
-                          '2 Hops (Critical)',
-                          '-71 dBm',
-                          'LiPo 74%',
-                        )
-                      "
-                    >
-                      <circle cx="360" cy="270" r="18" fill="#F43F5E" />
-                      <text
-                        x="360"
-                        y="274"
-                        text-anchor="middle"
-                        fill="#fff"
-                        font-size="10"
-                        font-weight="bold"
-                      >
-                        N-05
-                      </text>
-                    </g>
-
-                    <g
-                      class="mesh-node-g"
-                      onclick="
-                        selectMeshNode(
-                          'NODE-EH06',
-                          'Auxiliary Turbine (Piezo Harvester)',
-                          'ESP-NOW Burst',
-                          '-62 dBm',
-                          'Supercap 4.1V (Self-Powered)',
-                        )
-                      "
-                    >
-                      <circle
-                        cx="510"
-                        cy="270"
-                        r="18"
-                        fill="var(--accent-rose)"
+                      <line
+                        x1="430"
+                        y1="150"
+                        x2="510"
+                        y2="270"
+                        class="mesh-link"
+                        style="stroke: var(--accent-gold)"
                       />
-                      <text
-                        x="510"
-                        y="274"
-                        text-anchor="middle"
-                        fill="#050811"
-                        font-size="9"
-                        font-weight="bold"
+
+                      <g
+                        class="mesh-node-g"
+                        onclick="
+                          selectMeshNode(
+                            'ROOT-PI5',
+                            'Raspberry Pi 5 + ESP32 Root',
+                            '0 Hops',
+                            '-32 dBm',
+                            'AC Main Power',
+                          )
+                        "
                       >
-                        EH-06
-                      </text>
+                        <circle
+                          cx="300"
+                          cy="50"
+                          r="24"
+                          fill="var(--accent-violet)"
+                        />
+                        <text
+                          x="300"
+                          y="55"
+                          text-anchor="middle"
+                          fill="#fff"
+                          font-size="11"
+                          font-weight="bold"
+                        >
+                          ROOT
+                        </text>
+                      </g>
+
+                      <g
+                        class="mesh-node-g"
+                        onclick="
+                          selectMeshNode(
+                            'NODE-01',
+                            'Main Centrifugal Pump #1',
+                            '1 Hop (Relay)',
+                            '-54 dBm',
+                            'LiPo 92%',
+                          )
+                        "
+                      >
+                        <circle
+                          cx="170"
+                          cy="150"
+                          r="20"
+                          fill="var(--accent-cyan)"
+                        />
+                        <text
+                          x="170"
+                          y="154"
+                          text-anchor="middle"
+                          fill="#FFFDF9"
+                          font-size="10"
+                          font-weight="bold"
+                        >
+                          N-01
+                        </text>
+                      </g>
+
+                      <g
+                        class="mesh-node-g"
+                        onclick="
+                          selectMeshNode(
+                            'NODE-02',
+                            'HVAC Industrial Chiller',
+                            '1 Hop (Relay)',
+                            '-58 dBm',
+                            'LiPo 88%',
+                          )
+                        "
+                      >
+                        <circle
+                          cx="430"
+                          cy="150"
+                          r="20"
+                          fill="var(--accent-cyan)"
+                        />
+                        <text
+                          x="430"
+                          y="154"
+                          text-anchor="middle"
+                          fill="#FFFDF9"
+                          font-size="10"
+                          font-weight="bold"
+                        >
+                          N-02
+                        </text>
+                      </g>
+
+                      <g
+                        class="mesh-node-g"
+                        onclick="
+                          selectMeshNode(
+                            'NODE-03',
+                            'Conveyor Gearbox A',
+                            '2 Hops (Leaf)',
+                            '-64 dBm',
+                            'LiPo 81%',
+                          )
+                        "
+                      >
+                        <circle
+                          cx="90"
+                          cy="270"
+                          r="18"
+                          fill="var(--accent-emerald)"
+                        />
+                        <text
+                          x="90"
+                          y="274"
+                          text-anchor="middle"
+                          fill="#fff"
+                          font-size="10"
+                          font-weight="bold"
+                        >
+                          N-03
+                        </text>
+                      </g>
+
+                      <g
+                        class="mesh-node-g"
+                        onclick="
+                          selectMeshNode(
+                            'NODE-04',
+                            'Rotary Air Compressor',
+                            '2 Hops (Leaf)',
+                            '-67 dBm',
+                            'LiPo 79%',
+                          )
+                        "
+                      >
+                        <circle
+                          cx="240"
+                          cy="270"
+                          r="18"
+                          fill="var(--accent-emerald)"
+                        />
+                        <text
+                          x="240"
+                          y="274"
+                          text-anchor="middle"
+                          fill="#fff"
+                          font-size="10"
+                          font-weight="bold"
+                        >
+                          N-04
+                        </text>
+                      </g>
+
+                      <g
+                        class="mesh-node-g"
+                        onclick="
+                          selectMeshNode(
+                            'NODE-05',
+                            'Hydraulic Press Motor',
+                            '2 Hops (Critical)',
+                            '-71 dBm',
+                            'LiPo 74%',
+                          )
+                        "
+                      >
+                        <circle cx="360" cy="270" r="18" fill="#F43F5E" />
+                        <text
+                          x="360"
+                          y="274"
+                          text-anchor="middle"
+                          fill="#fff"
+                          font-size="10"
+                          font-weight="bold"
+                        >
+                          N-05
+                        </text>
+                      </g>
+
+                      <g
+                        class="mesh-node-g"
+                        onclick="
+                          selectMeshNode(
+                            'NODE-EH06',
+                            'Auxiliary Turbine (Piezo Harvester)',
+                            'ESP-NOW Burst',
+                            '-62 dBm',
+                            'Supercap 4.1V (Self-Powered)',
+                          )
+                        "
+                      >
+                        <circle
+                          cx="510"
+                          cy="270"
+                          r="18"
+                          fill="var(--accent-rose)"
+                        />
+                        <text
+                          x="510"
+                          y="274"
+                          text-anchor="middle"
+                          fill="#050811"
+                          font-size="9"
+                          font-weight="bold"
+                        >
+                          EH-06
+                        </text>
+                      </g>
                     </g>
                   </svg>
+                  <div
+                    class="mesh-viewport-controls"
+                    aria-label="Mesh map controls"
+                  >
+                    <button
+                      type="button"
+                      class="mesh-viewport-btn"
+                      id="meshZoomOut"
+                      aria-label="Zoom out"
+                      title="Zoom out"
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      class="mesh-viewport-btn"
+                      id="meshReset"
+                      aria-label="Reset mesh view"
+                      title="Reset view"
+                    >
+                      ↺
+                    </button>
+                    <button
+                      type="button"
+                      class="mesh-viewport-btn"
+                      id="meshZoomIn"
+                      aria-label="Zoom in"
+                      title="Zoom in"
+                    >
+                      +
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -4702,6 +4796,338 @@
         document.getElementById("inspRssi").textContent = rssi;
         document.getElementById("inspPower").textContent = power;
       }
+
+      const meshViewport = {
+        scale: 1,
+        x: 0,
+        y: 0,
+        anchorClientX: null,
+        anchorClientY: null,
+        anchorSVGX: null,
+        anchorSVGY: null,
+        pointers: new Map(),
+        dragStart: null,
+        pinchStart: null,
+        tapStart: null,
+      };
+
+      function applyMeshViewport() {
+        const svg = document.querySelector(".mesh-svg");
+        if (!svg) return;
+        const width = 600 / meshViewport.scale;
+        const height = 340 / meshViewport.scale;
+        svg.setAttribute(
+          "viewBox",
+          `${300 + meshViewport.x - width / 2} ${
+            170 + meshViewport.y - height / 2
+          } ${width} ${height}`,
+        );
+        const canvas = document.getElementById("meshCanvas");
+        if (canvas) canvas.removeAttribute("transform");
+      }
+
+      function svgPoint(svg, clientX, clientY) {
+        const point = svg.createSVGPoint();
+        point.x = clientX;
+        point.y = clientY;
+        return point.matrixTransform(svg.getScreenCTM().inverse());
+      }
+
+      function zoomMesh(factor, pointX, pointY) {
+        const canvas = document.getElementById("meshCanvas");
+        if (!canvas) return;
+        const nextScale = Math.min(
+          3.2,
+          Math.max(0.72, meshViewport.scale * factor),
+        );
+        if (
+          meshViewport.anchorSVGX == null &&
+          pointX != null &&
+          pointY != null
+        ) {
+          const svg = canvas.closest("svg");
+          const point = svgPoint(svg, pointX, pointY);
+          const hitElement = document
+            .elementFromPoint(pointX, pointY)
+            ?.closest(".mesh-node-g");
+          if (hitElement) {
+            const circle = hitElement.querySelector("circle");
+            meshViewport.anchorSVGX = Number(circle.getAttribute("cx")) || 300;
+            meshViewport.anchorSVGY = Number(circle.getAttribute("cy")) || 170;
+          } else {
+            meshViewport.anchorSVGX = point.x;
+            meshViewport.anchorSVGY = point.y;
+          }
+        }
+
+        meshViewport.scale = nextScale;
+        applyMeshViewport();
+      }
+
+      function resetMeshViewport() {
+        const isMobile = window.matchMedia("(max-width: 680px)").matches;
+        meshViewport.scale = isMobile ? 1.25 : 1;
+        meshViewport.x = 0;
+        meshViewport.y = 0;
+        meshViewport.anchorClientX = null;
+        meshViewport.anchorClientY = null;
+        meshViewport.anchorSVGX = null;
+        meshViewport.anchorSVGY = null;
+        applyMeshViewport();
+      }
+
+      function initMeshViewport() {
+        const stage = document.querySelector(".mesh-stage");
+        const canvas = document.getElementById("meshCanvas");
+        const svg = document.querySelector(".mesh-svg");
+        if (!stage || !canvas || !svg) return;
+
+        resetMeshViewport();
+
+        const meshNodeDetails = [
+          [
+            "ROOT-PI5",
+            "Raspberry Pi 5 + ESP32 Root",
+            "0 Hops",
+            "-32 dBm",
+            "AC Main Power",
+          ],
+          [
+            "NODE-01",
+            "Main Centrifugal Pump #1",
+            "1 Hop (Relay)",
+            "-54 dBm",
+            "LiPo 92%",
+          ],
+          [
+            "NODE-02",
+            "HVAC Industrial Chiller",
+            "1 Hop (Relay)",
+            "-58 dBm",
+            "LiPo 88%",
+          ],
+          [
+            "NODE-03",
+            "Conveyor Gearbox A",
+            "2 Hops (Leaf)",
+            "-64 dBm",
+            "LiPo 81%",
+          ],
+          [
+            "NODE-04",
+            "Rotary Air Compressor",
+            "2 Hops (Leaf)",
+            "-67 dBm",
+            "LiPo 79%",
+          ],
+          [
+            "NODE-05",
+            "Hydraulic Press Motor",
+            "2 Hops (Critical)",
+            "-71 dBm",
+            "LiPo 74%",
+          ],
+          [
+            "NODE-EH06",
+            "Auxiliary Turbine (Piezo Harvester)",
+            "ESP-NOW Burst",
+            "-62 dBm",
+            "Supercap 4.1V (Self-Powered)",
+          ],
+        ];
+
+        document.querySelectorAll(".mesh-node-g").forEach((node, nodeIndex) => {
+          const setAnchor = () => {
+            const circle = node.querySelector("circle");
+            if (!circle) return;
+            const rect = circle.getBoundingClientRect();
+            meshViewport.anchorClientX = rect.left + rect.width / 2;
+            meshViewport.anchorClientY = rect.top + rect.height / 2;
+            meshViewport.anchorSVGX = Number(circle.getAttribute("cx")) || 300;
+            meshViewport.anchorSVGY = Number(circle.getAttribute("cy")) || 170;
+          };
+          node.addEventListener("pointerdown", (event) => {
+            setAnchor();
+            meshViewport.tapStart = {
+              node,
+              x: event.clientX,
+              y: event.clientY,
+              pointerId: event.pointerId,
+              moved: false,
+            };
+          });
+          node.addEventListener("click", setAnchor);
+          node.addEventListener("pointerup", (event) => {
+            if (
+              !meshViewport.tapStart ||
+              meshViewport.tapStart.node !== node ||
+              meshViewport.tapStart.pointerId !== event.pointerId ||
+              meshViewport.tapStart.moved
+            ) {
+              return;
+            }
+            selectMeshNode(...meshNodeDetails[nodeIndex]);
+          });
+        });
+
+        const zoomAroundAnchor = (factor) =>
+          zoomMesh(
+            1 + (factor - 1) * 0.72,
+            meshViewport.anchorClientX,
+            meshViewport.anchorClientY,
+          );
+        document.getElementById("meshZoomIn").onclick = () =>
+          zoomAroundAnchor(1.18);
+        document.getElementById("meshZoomOut").onclick = () =>
+          zoomAroundAnchor(1 / 1.18);
+        document.getElementById("meshReset").onclick = resetMeshViewport;
+
+        svg.addEventListener(
+          "wheel",
+          (event) => {
+            event.preventDefault();
+            zoomMesh(
+              event.deltaY < 0 ? 1.06 : 1 / 1.06,
+              event.clientX,
+              event.clientY,
+            );
+          },
+          { passive: false },
+        );
+
+        svg.addEventListener("pointerdown", (event) => {
+          try {
+            svg.setPointerCapture(event.pointerId);
+          } catch (_) {}
+          const hitNode = event.target.closest(".mesh-node-g");
+          if (hitNode) {
+            meshViewport.tapStart = {
+              node: hitNode,
+              x: event.clientX,
+              y: event.clientY,
+              pointerId: event.pointerId,
+              moved: false,
+            };
+          } else {
+            meshViewport.tapStart = null;
+          }
+          meshViewport.pointers.set(event.pointerId, {
+            x: event.clientX,
+            y: event.clientY,
+          });
+
+          if (meshViewport.pointers.size === 1) {
+            meshViewport.dragStart = {
+              clientX: event.clientX,
+              clientY: event.clientY,
+              x: meshViewport.x,
+              y: meshViewport.y,
+            };
+          } else if (meshViewport.pointers.size === 2) {
+            const [first, second] = [...meshViewport.pointers.values()];
+            meshViewport.pinchStart = {
+              distance: Math.hypot(second.x - first.x, second.y - first.y),
+              scale: meshViewport.scale,
+              midX: (first.x + second.x) / 2,
+              midY: (first.y + second.y) / 2,
+            };
+          }
+        });
+
+        svg.addEventListener("pointermove", (event) => {
+          if (!meshViewport.pointers.has(event.pointerId)) return;
+          if (
+            meshViewport.tapStart &&
+            Math.hypot(
+              event.clientX - meshViewport.tapStart.x,
+              event.clientY - meshViewport.tapStart.y,
+            ) > 10
+          ) {
+            meshViewport.tapStart.moved = true;
+          }
+          meshViewport.pointers.set(event.pointerId, {
+            x: event.clientX,
+            y: event.clientY,
+          });
+
+          if (meshViewport.pointers.size === 2 && meshViewport.pinchStart) {
+            const [first, second] = [...meshViewport.pointers.values()];
+            const distance = Math.hypot(second.x - first.x, second.y - first.y);
+            const rawScale = Math.min(
+              3.2,
+              Math.max(
+                0.72,
+                meshViewport.pinchStart.scale *
+                  (1 +
+                    (distance / meshViewport.pinchStart.distance - 1) * 0.65),
+              ),
+            );
+            const factor = rawScale / meshViewport.scale;
+            const midX = (first.x + second.x) / 2;
+            const midY = (first.y + second.y) / 2;
+            zoomMesh(factor, midX, midY);
+          } else if (meshViewport.dragStart) {
+            const rect = svg.getBoundingClientRect();
+            const dx =
+              (event.clientX - meshViewport.dragStart.clientX) *
+              (600 / rect.width) *
+              0.55;
+            const dy =
+              (event.clientY - meshViewport.dragStart.clientY) *
+              (340 / rect.height) *
+              0.55;
+            meshViewport.x = meshViewport.dragStart.x - dx;
+            meshViewport.y = meshViewport.dragStart.y - dy;
+            applyMeshViewport();
+          }
+        });
+
+        const endPointer = (event) => {
+          if (
+            meshViewport.tapStart &&
+            meshViewport.tapStart.pointerId === event.pointerId &&
+            meshViewport.pointers.size === 1 &&
+            Math.hypot(
+              event.clientX - meshViewport.tapStart.x,
+              event.clientY - meshViewport.tapStart.y,
+            ) < 10
+          ) {
+            meshViewport.tapStart.node.dispatchEvent(
+              new MouseEvent("click", {
+                bubbles: true,
+                cancelable: true,
+                view: window,
+              }),
+            );
+          }
+          meshViewport.pointers.delete(event.pointerId);
+          meshViewport.tapStart = null;
+          meshViewport.dragStart = null;
+          meshViewport.pinchStart = null;
+          if (meshViewport.pointers.size === 1) {
+            const [pointer] = meshViewport.pointers.values();
+            meshViewport.dragStart = {
+              clientX: pointer.x,
+              clientY: pointer.y,
+              x: meshViewport.x,
+              y: meshViewport.y,
+            };
+          }
+        };
+        svg.addEventListener("pointerup", endPointer);
+        svg.addEventListener("pointercancel", endPointer);
+
+        window.addEventListener("resize", () => {
+          if (
+            window.matchMedia("(max-width: 680px)").matches &&
+            meshViewport.scale < 1.12
+          ) {
+            resetMeshViewport();
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", initMeshViewport);
 
       function toggleLanguage() {
         currentLang = currentLang === "en" ? "ar" : "en";
