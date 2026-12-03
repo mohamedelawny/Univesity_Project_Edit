@@ -1,0 +1,5208 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="navy" data-mode="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulseMesh AI | Federated TinyML Predictive Maintenance</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      :root {
+        /* Default: Midnight Navy */
+        --bg-primary: #070b15;
+        --bg-secondary: #0c1424;
+        --bg-card: rgba(14, 23, 40, 0.92);
+        --bg-card-hover: rgba(19, 31, 52, 0.97);
+        --bg-topbar: rgba(7, 11, 21, 0.88);
+        --border-color: rgba(111, 143, 191, 0.19);
+        --border-glow: rgba(41, 182, 246, 0.66);
+        --text-primary: #f4f7ff;
+        --text-secondary: #b3c0d5;
+        --text-muted: #8493ad;
+        --accent-cyan: #29b6f6;
+        --accent-violet: #a855f7;
+        --accent-gold: #fbbf24;
+        --accent-emerald: #00c995;
+        --accent-rose: #ff385f;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #29b6f6,
+          #7c3aed 52%,
+          #c084fc
+        );
+        --gradient-gold: linear-gradient(135deg, #ffe066, #f59e0b);
+        --shadow-card: 0 20px 48px -18px rgba(0, 0, 0, 0.68);
+        --orb-1: rgba(20, 113, 220, 0.25);
+        --orb-2: rgba(143, 56, 222, 0.2);
+        --splash-glow: rgba(37, 130, 255, 0.34);
+        --grid-rgb: 125, 155, 204;
+        --motion-primary: #29b6f6;
+        --motion-secondary: #a855f7;
+        --motion-primary-rgb: 41, 182, 246;
+        --motion-secondary-rgb: 168, 85, 247;
+        --motion-line-rgb: 129, 158, 208;
+        --chart-grid: rgba(var(--grid-rgb), 0.14);
+        --chart-text: var(--text-secondary);
+        --chart-primary: var(--accent-cyan);
+        --chart-primary-fill: rgba(var(--motion-primary-rgb), 0.2);
+        --chart-secondary: var(--accent-violet);
+        --chart-secondary-fill: rgba(var(--motion-secondary-rgb), 0.24);
+        --chart-tertiary-fill: rgba(var(--motion-secondary-rgb), 0.5);
+        --chart-danger: var(--accent-rose);
+        --chart-muted: var(--text-muted);
+      }
+
+      [data-theme="burgundy"] {
+        --bg-primary: #0b0a0a;
+        --bg-secondary: #151211;
+        --bg-card: rgba(31, 25, 24, 0.88);
+        --bg-card-hover: rgba(45, 34, 35, 0.96);
+        --bg-topbar: rgba(11, 10, 10, 0.84);
+        --border-color: rgba(225, 214, 199, 0.14);
+        --border-glow: rgba(168, 60, 82, 0.62);
+        --text-primary: #f8f2e9;
+        --text-secondary: #d0c4b8;
+        --text-muted: #a89b8f;
+        --accent-cyan: #df7890;
+        --accent-violet: #a4a675;
+        --accent-gold: #dfcbb1;
+        --accent-emerald: #a4a675;
+        --accent-rose: #f04e4e;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #bd526f,
+          #e0b0a7 52%,
+          #a4a675
+        );
+        --gradient-gold: linear-gradient(135deg, #f1dfca, #b69a7c);
+        --shadow-card: 0 20px 48px -18px rgba(0, 0, 0, 0.76);
+        --orb-1: rgba(132, 30, 58, 0.28);
+        --orb-2: rgba(122, 128, 79, 0.19);
+        --splash-glow: rgba(132, 30, 58, 0.38);
+        --grid-rgb: 222, 203, 177;
+        --motion-primary: #be4562;
+        --motion-secondary: #a4a675;
+        --motion-primary-rgb: 190, 69, 98;
+        --motion-secondary-rgb: 164, 166, 117;
+        --motion-line-rgb: 222, 203, 177;
+      }
+
+      [data-theme="navy-orange"] {
+        --bg-primary: #081728;
+        --bg-secondary: #10233b;
+        --bg-card: rgba(19, 40, 65, 0.9);
+        --bg-card-hover: rgba(28, 54, 83, 0.97);
+        --bg-topbar: rgba(8, 23, 40, 0.86);
+        --border-color: rgba(171, 192, 211, 0.16);
+        --border-glow: rgba(255, 151, 67, 0.62);
+        --text-primary: #f5f7fb;
+        --text-secondary: #c0ccda;
+        --text-muted: #8d9bac;
+        --accent-cyan: #ff9a4d;
+        --accent-violet: #87b3dc;
+        --accent-gold: #ffcf7a;
+        --accent-emerald: #88c4b1;
+        --accent-rose: #ff7278;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #ff8739,
+          #e69b68 52%,
+          #739fce
+        );
+        --gradient-gold: linear-gradient(135deg, #ffd48b, #e28a45);
+        --shadow-card: 0 20px 48px -18px rgba(0, 0, 0, 0.66);
+        --orb-1: rgba(236, 111, 44, 0.22);
+        --orb-2: rgba(63, 117, 179, 0.2);
+        --splash-glow: rgba(236, 111, 44, 0.34);
+        --grid-rgb: 174, 197, 219;
+        --motion-primary: #ff994f;
+        --motion-secondary: #79aee0;
+        --motion-primary-rgb: 236, 123, 51;
+        --motion-secondary-rgb: 105, 159, 207;
+        --motion-line-rgb: 185, 204, 223;
+      }
+
+      [data-theme="gold-red"] {
+        --bg-primary: #171112;
+        --bg-secondary: #241719;
+        --bg-card: rgba(46, 27, 27, 0.92);
+        --bg-card-hover: rgba(58, 31, 34, 0.97);
+        --bg-topbar: rgba(23, 17, 18, 0.88);
+        --border-color: rgba(232, 190, 75, 0.18);
+        --border-glow: rgba(212, 175, 55, 0.72);
+        --text-primary: #fff8ec;
+        --text-secondary: #d7c6b6;
+        --text-muted: #a99586;
+        --accent-cyan: #d4af37;
+        --accent-violet: #b45b70;
+        --accent-gold: #f2cf67;
+        --accent-emerald: #89a47f;
+        --accent-rose: #e25061;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #f3d35d,
+          #ba3048 52%,
+          #f6e2a6
+        );
+        --gradient-gold: linear-gradient(135deg, #ffe783, #d4af37 55%, #93690b);
+        --shadow-card: 0 20px 48px -18px rgba(0, 0, 0, 0.68);
+        --orb-1: rgba(190, 53, 65, 0.2);
+        --orb-2: rgba(212, 175, 55, 0.22);
+        --splash-glow: rgba(212, 175, 55, 0.28);
+        --grid-rgb: 232, 203, 147;
+        --motion-primary: #d4af37;
+        --motion-secondary: #d24557;
+        --motion-primary-rgb: 212, 175, 55;
+        --motion-secondary-rgb: 210, 69, 87;
+        --motion-line-rgb: 232, 203, 147;
+      }
+
+      [data-theme="graphite-teal"] {
+        --bg-primary: #11171c;
+        --bg-secondary: #192229;
+        --bg-card: rgba(27, 38, 45, 0.9);
+        --bg-card-hover: rgba(38, 53, 60, 0.97);
+        --bg-topbar: rgba(17, 23, 28, 0.86);
+        --border-color: rgba(184, 209, 211, 0.15);
+        --border-glow: rgba(76, 205, 194, 0.58);
+        --text-primary: #f0f7f6;
+        --text-secondary: #b7cecd;
+        --text-muted: #819796;
+        --accent-cyan: #4ccdc2;
+        --accent-violet: #92a9cf;
+        --accent-gold: #d7bd81;
+        --accent-emerald: #78c8aa;
+        --accent-rose: #e87882;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #43c8bf,
+          #779ed0 52%,
+          #a1c8b3
+        );
+        --gradient-gold: linear-gradient(135deg, #e8d29a, #a78858);
+        --shadow-card: 0 20px 48px -18px rgba(0, 0, 0, 0.7);
+        --orb-1: rgba(49, 169, 161, 0.19);
+        --orb-2: rgba(88, 123, 177, 0.19);
+        --splash-glow: rgba(49, 169, 161, 0.3);
+        --grid-rgb: 185, 210, 210;
+        --motion-primary: #4ccdc2;
+        --motion-secondary: #92a9cf;
+        --motion-primary-rgb: 64, 183, 174;
+        --motion-secondary-rgb: 122, 154, 198;
+        --motion-line-rgb: 185, 210, 210;
+      }
+
+      [data-mode="light"] {
+        --bg-primary: #eee9e1;
+        --bg-secondary: #f6f1e9;
+        --bg-card: rgba(250, 246, 238, 0.96);
+        --bg-card-hover: #fff7eb;
+        --bg-topbar: rgba(246, 239, 229, 0.94);
+        --border-color: rgba(56, 46, 36, 0.13);
+        --border-glow: rgba(52, 80, 120, 0.36);
+        --text-primary: #202630;
+        --text-secondary: #56616c;
+        --text-muted: #7c8790;
+        --shadow-card: 0 18px 42px -16px rgba(38, 44, 52, 0.15);
+        --orb-1: rgba(75, 105, 155, 0.1);
+        --orb-2: rgba(155, 131, 88, 0.08);
+        --grid-rgb: 77, 89, 106;
+        --motion-line-rgb: 85, 95, 109;
+        --chart-grid: rgba(67, 79, 94, 0.13);
+        --chart-text: #56616c;
+        --chart-tertiary-fill: rgba(var(--motion-secondary-rgb), 0.42);
+      }
+
+      [data-theme="navy"][data-mode="light"] {
+        --bg-primary: #e6ebf4;
+        --bg-secondary: #eff3f9;
+        --bg-card: rgba(244, 247, 252, 0.97);
+        --bg-card-hover: #f8f9fc;
+        --bg-topbar: rgba(237, 242, 250, 0.94);
+        --border-color: rgba(31, 82, 145, 0.18);
+        --accent-cyan: #087fca;
+        --accent-violet: #7c3aed;
+        --accent-gold: #b77900;
+        --accent-emerald: #008b69;
+        --accent-rose: #dc3155;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #0787d1,
+          #6941e8 52%,
+          #a13de0
+        );
+        --gradient-gold: linear-gradient(135deg, #f5c542, #c47b00);
+        --border-glow: rgba(8, 127, 202, 0.52);
+        --splash-glow: rgba(8, 127, 202, 0.22);
+        --motion-primary: #087fca;
+        --motion-secondary: #7c3aed;
+        --motion-primary-rgb: 8, 127, 202;
+        --motion-secondary-rgb: 124, 58, 237;
+        --chart-primary-fill: rgba(8, 127, 202, 0.2);
+        --chart-secondary-fill: rgba(124, 58, 237, 0.2);
+        --chart-tertiary-fill: rgba(124, 58, 237, 0.4);
+        --orb-1: rgba(8, 127, 202, 0.15);
+        --orb-2: rgba(124, 58, 237, 0.12);
+      }
+
+      [data-theme="navy"][data-mode="light"]
+        .kpi-grid
+        .glass-card:nth-child(1)
+        .kpi-icon {
+        background: rgba(8, 127, 202, 0.14) !important;
+      }
+
+      [data-theme="navy"][data-mode="light"]
+        .kpi-grid
+        .glass-card:nth-child(2)
+        .kpi-icon {
+        background: rgba(0, 139, 105, 0.13) !important;
+      }
+
+      [data-theme="navy"][data-mode="light"]
+        .kpi-grid
+        .glass-card:nth-child(3)
+        .kpi-icon {
+        background: rgba(220, 49, 85, 0.13) !important;
+      }
+
+      [data-theme="navy"][data-mode="light"]
+        .kpi-grid
+        .glass-card:nth-child(4)
+        .kpi-icon {
+        background: rgba(124, 58, 237, 0.13) !important;
+      }
+
+      [data-theme="burgundy"][data-mode="light"] {
+        --bg-primary: #efe2e3;
+        --bg-secondary: #f7ebeb;
+        --bg-card: rgba(250, 241, 239, 0.96);
+        --bg-card-hover: #fff3ef;
+        --bg-topbar: rgba(246, 233, 231, 0.94);
+        --border-color: rgba(142, 41, 68, 0.15);
+        --accent-cyan: #8e2944;
+        --accent-violet: #656943;
+        --accent-gold: #765b43;
+        --accent-emerald: #62683e;
+        --accent-rose: #c9383a;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #6d1d36,
+          #a62f4e 52%,
+          #81845a
+        );
+        --gradient-gold: linear-gradient(135deg, #cdb59c, #92745c);
+        --border-glow: rgba(137, 34, 57, 0.42);
+        --splash-glow: rgba(154, 43, 69, 0.2);
+        --motion-primary: #8e2944;
+        --motion-secondary: #656943;
+        --motion-primary-rgb: 142, 41, 68;
+        --motion-secondary-rgb: 101, 105, 67;
+        --orb-1: rgba(154, 43, 69, 0.12);
+        --orb-2: rgba(101, 105, 67, 0.09);
+      }
+
+      [data-theme="navy-orange"][data-mode="light"] {
+        --bg-primary: #e7ebee;
+        --bg-secondary: #f1f0eb;
+        --bg-card: rgba(248, 242, 233, 0.96);
+        --bg-card-hover: #fff5e9;
+        --bg-topbar: rgba(241, 239, 233, 0.94);
+        --border-color: rgba(169, 80, 11, 0.14);
+        --accent-cyan: #a9500b;
+        --accent-violet: #315d86;
+        --accent-gold: #95641c;
+        --accent-emerald: #317568;
+        --accent-rose: #c63c48;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #b65712,
+          #d18746 52%,
+          #315d86
+        );
+        --gradient-gold: linear-gradient(135deg, #f0c77e, #bd6b21);
+        --border-glow: rgba(190, 105, 36, 0.42);
+        --splash-glow: rgba(236, 111, 44, 0.18);
+        --motion-primary: #a9500b;
+        --motion-secondary: #315d86;
+        --motion-primary-rgb: 169, 80, 11;
+        --motion-secondary-rgb: 49, 93, 134;
+        --orb-1: rgba(190, 105, 36, 0.12);
+        --orb-2: rgba(49, 93, 134, 0.1);
+      }
+
+      [data-theme="gold-red"][data-mode="light"] {
+        --bg-primary: #f3eddf;
+        --bg-secondary: #fbf7ed;
+        --bg-card: rgba(255, 251, 242, 0.98);
+        --bg-card-hover: #fffdf7;
+        --bg-topbar: rgba(250, 246, 236, 0.96);
+        --border-color: rgba(155, 112, 0, 0.15);
+        --accent-cyan: #956900;
+        --accent-violet: #783846;
+        --accent-gold: #a77a10;
+        --accent-emerald: #477153;
+        --accent-rose: #a83242;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #a77a10,
+          #a62e44 52%,
+          #dfc36d
+        );
+        --gradient-gold: linear-gradient(135deg, #f1d77d, #c99a27 55%, #8e6500);
+        --border-glow: rgba(155, 112, 0, 0.4);
+        --splash-glow: rgba(166, 60, 74, 0.17);
+        --motion-primary: #956900;
+        --motion-secondary: #a33144;
+        --motion-primary-rgb: 149, 105, 0;
+        --motion-secondary-rgb: 163, 49, 68;
+        --orb-1: rgba(166, 48, 65, 0.1);
+        --orb-2: rgba(155, 112, 0, 0.14);
+      }
+
+      [data-theme="graphite-teal"][data-mode="light"] {
+        --bg-primary: #e3ebe9;
+        --bg-secondary: #edf3f0;
+        --bg-card: rgba(244, 248, 245, 0.97);
+        --bg-card-hover: #f8fbf8;
+        --bg-topbar: rgba(237, 244, 241, 0.94);
+        --border-color: rgba(24, 123, 120, 0.15);
+        --accent-cyan: #187b78;
+        --accent-violet: #526b94;
+        --accent-gold: #80652f;
+        --accent-emerald: #347b61;
+        --accent-rose: #c24755;
+        --gradient-brand: linear-gradient(
+          135deg,
+          #187b78,
+          #526b94 52%,
+          #57927c
+        );
+        --gradient-gold: linear-gradient(135deg, #dfc57f, #98783a);
+        --border-glow: rgba(24, 123, 120, 0.42);
+        --splash-glow: rgba(49, 169, 161, 0.17);
+        --motion-primary: #187b78;
+        --motion-secondary: #526b94;
+        --motion-primary-rgb: 24, 123, 120;
+        --motion-secondary-rgb: 82, 107, 148;
+        --orb-1: rgba(24, 123, 120, 0.12);
+        --orb-2: rgba(82, 107, 148, 0.1);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+        background-color: var(--bg-primary);
+        color: var(--text-primary);
+        font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+        transition:
+          background-color 0.35s ease,
+          color 0.35s ease;
+        line-height: 1.5;
+      }
+
+      html[dir="rtl"] body {
+        font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+      }
+
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* ================= CINEMATIC MOTION INTRO SPLASH ================= */
+      .splash-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        isolation: isolate;
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        padding: clamp(1.1rem, 3vw, 2.3rem) clamp(1.2rem, 6vw, 6.5rem);
+        overflow: hidden;
+        color: #f7f4ed;
+        background:
+          radial-gradient(
+            ellipse at 72% 46%,
+            rgba(var(--motion-secondary-rgb), 0.17),
+            transparent 38%
+          ),
+          radial-gradient(
+            ellipse at 66% 52%,
+            rgba(var(--motion-primary-rgb), 0.14),
+            transparent 48%
+          ),
+          linear-gradient(118deg, #080a10 0%, #10131d 54%, #090a10 100%);
+        transition:
+          opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 0.75s ease,
+          transform 0.75s ease;
+      }
+
+      .splash-screen::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0.035) 1px,
+            transparent 1px
+          );
+        background-size: 64px 64px;
+        content: "";
+        mask-image: radial-gradient(
+          ellipse at 70% 50%,
+          #000 12%,
+          transparent 78%
+        );
+      }
+
+      .splash-screen.hidden {
+        opacity: 0;
+        visibility: hidden;
+        transform: scale(1.025);
+        pointer-events: none;
+      }
+
+      .splash-topline,
+      .splash-footer,
+      .splash-brand,
+      .splash-live,
+      .splash-kicker,
+      .splash-tags,
+      .splash-cta {
+        display: flex;
+        align-items: center;
+      }
+
+      .splash-topline,
+      .splash-footer {
+        position: relative;
+        z-index: 2;
+        justify-content: space-between;
+      }
+
+      .splash-brand {
+        gap: 0.8rem;
+        color: #f7f4ed;
+        font-size: 0.95rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+      }
+
+      .splash-brand-mark {
+        position: relative;
+        display: grid;
+        width: 2.7rem;
+        height: 2.7rem;
+        place-items: center;
+        border: 1px solid rgba(var(--motion-primary-rgb), 0.55);
+        border-radius: 14px;
+        background: linear-gradient(
+          145deg,
+          rgba(var(--motion-primary-rgb), 0.19),
+          rgba(var(--motion-secondary-rgb), 0.12)
+        );
+        box-shadow: 0 0 28px rgba(var(--motion-primary-rgb), 0.15);
+      }
+
+      .splash-brand-mark::before,
+      .splash-brand-mark::after {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        border-radius: 50%;
+        content: "";
+        pointer-events: none;
+      }
+
+      .splash-brand-mark::before {
+        z-index: 0;
+        inset: -6px;
+        border: 1px dashed rgba(var(--motion-primary-rgb), 0.5);
+        animation: splash-logo-spin 12s linear infinite;
+      }
+
+      .splash-brand-mark::after {
+        z-index: 2;
+        width: 6px;
+        height: 6px;
+        background: var(--accent-gold);
+        box-shadow: 0 0 12px rgba(var(--motion-primary-rgb), 0.9);
+        animation: splash-logo-satellite 3.8s linear infinite;
+      }
+
+      .splash-brand-mark svg {
+        position: relative;
+        z-index: 1;
+        width: 1.55rem;
+        height: 1.55rem;
+        animation: splash-logo-rock 4s ease-in-out infinite;
+      }
+
+      .splash-brand-accent {
+        color: var(--accent-gold);
+      }
+
+      .splash-live {
+        gap: 0.55rem;
+        padding: 0.5rem 0.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.035);
+        color: #aeb7c6;
+        font-size: 0.64rem;
+        letter-spacing: 0.14em;
+      }
+
+      .splash-live-dot,
+      .splash-kicker-mark,
+      .splash-equipment-status {
+        flex: 0 0 auto;
+        width: 0.48rem;
+        height: 0.48rem;
+        border-radius: 50%;
+        background: var(--accent-emerald);
+        box-shadow: 0 0 12px rgba(var(--motion-primary-rgb), 0.58);
+        animation: splash-status-pulse 1.7s ease-in-out infinite;
+      }
+
+      .splash-layout {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: min(100%, 1440px);
+        grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+        align-items: center;
+        gap: clamp(1rem, 4vw, 4.5rem);
+        margin: 0 auto;
+      }
+
+      .splash-copy {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+        animation: splash-rise 0.85s 0.08s both;
+      }
+
+      .splash-kicker {
+        gap: 0.7rem;
+        margin-bottom: clamp(1.1rem, 2.3vh, 1.7rem);
+        color: #c4c9d2;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 0.17em;
+        text-transform: uppercase;
+      }
+
+      .splash-kicker-mark {
+        width: 0.42rem;
+        height: 0.42rem;
+        background: var(--accent-cyan);
+        box-shadow: 0 0 14px rgba(var(--motion-primary-rgb), 0.8);
+      }
+
+      .splash-headline {
+        display: grid;
+        margin: 0;
+        color: #fbf8f2;
+        font-size: clamp(3.35rem, 7.2vw, 7.3rem);
+        font-weight: 800;
+        letter-spacing: -0.075em;
+        line-height: 0.94;
+      }
+
+      .splash-headline-accent {
+        padding-bottom: 0.12em;
+        background: linear-gradient(
+          100deg,
+          #fff4d5 2%,
+          var(--accent-cyan) 48%,
+          var(--accent-violet) 100%
+        );
+        background-size: 190% 100%;
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: splash-text-shine 5.5s ease-in-out infinite;
+      }
+
+      .splash-description {
+        max-width: 490px;
+        margin: clamp(1.1rem, 2.6vh, 1.65rem) 0 0;
+        color: #aab2c0;
+        font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+        line-height: 1.8;
+      }
+
+      .splash-tags {
+        flex-wrap: wrap;
+        gap: 0.55rem;
+        margin-top: clamp(1.25rem, 3vh, 2rem);
+      }
+
+      .splash-tag {
+        padding: 0.42rem 0.72rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.035);
+        color: #c4c9d2;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+
+      .splash-cta {
+        position: relative;
+        isolation: isolate;
+        gap: 1rem;
+        justify-content: center;
+        min-height: 3.35rem;
+        margin-top: clamp(1.5rem, 4vh, 2.25rem);
+        padding: 0.8rem 1.15rem 0.8rem 1.45rem;
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        border-radius: 12px;
+        overflow: hidden;
+        background: linear-gradient(
+          105deg,
+          var(--accent-gold),
+          var(--accent-cyan) 58%,
+          var(--accent-violet)
+        );
+        box-shadow: 0 12px 36px rgba(var(--motion-primary-rgb), 0.19);
+        color: #101117;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.84rem;
+        font-weight: 800;
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.22s ease;
+      }
+
+      .splash-cta::after {
+        position: absolute;
+        z-index: 0;
+        inset-block: -60%;
+        left: -55%;
+        width: 34%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.55),
+          transparent
+        );
+        content: "";
+        pointer-events: none;
+        transform: rotate(20deg);
+        animation: splash-cta-glint 4.2s 0.8s ease-in-out infinite;
+      }
+
+      .splash-cta > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .splash-cta:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 42px rgba(var(--motion-primary-rgb), 0.3);
+      }
+
+      .splash-cta svg {
+        width: 1.05rem;
+        height: 1.05rem;
+        transition: transform 0.22s ease;
+      }
+
+      html[dir="rtl"] .splash-cta svg {
+        transform: rotate(180deg);
+      }
+
+      .splash-cta:hover svg {
+        transform: translateX(3px);
+      }
+
+      html[dir="rtl"] .splash-cta:hover svg {
+        transform: rotate(180deg) translateX(3px);
+      }
+
+      .splash-footnote {
+        margin: 0.8rem 0 0;
+        color: #727d8e;
+        font-size: 0.68rem;
+        letter-spacing: 0.04em;
+      }
+
+      .splash-visual {
+        position: relative;
+        display: grid;
+        min-width: 0;
+        height: min(68vh, 650px);
+        min-height: 430px;
+        overflow: hidden;
+        place-items: center;
+        perspective: 1100px;
+        animation: splash-rise 0.95s 0.18s both;
+      }
+
+      .splash-visual::before {
+        position: absolute;
+        z-index: 1;
+        top: 12%;
+        bottom: 12%;
+        left: -55%;
+        width: 42%;
+        background: linear-gradient(
+          100deg,
+          transparent,
+          rgba(var(--motion-primary-rgb), 0.1) 38%,
+          rgba(var(--motion-secondary-rgb), 0.22) 50%,
+          rgba(var(--motion-primary-rgb), 0.12) 62%,
+          transparent
+        );
+        content: "";
+        filter: blur(7px);
+        mix-blend-mode: screen;
+        pointer-events: none;
+        transform: skewX(-18deg);
+        animation: splash-scan 5.2s 0.6s ease-in-out infinite;
+      }
+
+      .splash-visual-glow {
+        position: absolute;
+        width: 72%;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(var(--motion-primary-rgb), 0.21),
+          rgba(var(--motion-secondary-rgb), 0.1) 38%,
+          transparent 70%
+        );
+        filter: blur(15px);
+        animation: splash-breathe 5s ease-in-out infinite;
+      }
+
+      .splash-orbit {
+        position: absolute;
+        width: min(78%, 560px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(var(--motion-primary-rgb), 0.26);
+        border-radius: 50%;
+        transform: rotateX(68deg);
+        animation: splash-orbit 18s linear infinite;
+      }
+
+      .splash-orbit::before,
+      .splash-orbit::after {
+        position: absolute;
+        width: 0.62rem;
+        height: 0.62rem;
+        border: 2px solid #10131c;
+        border-radius: 50%;
+        background: var(--accent-cyan);
+        box-shadow: 0 0 20px rgba(var(--motion-primary-rgb), 0.95);
+        content: "";
+      }
+
+      .splash-orbit::before {
+        inset-block-start: 16%;
+        inset-inline-start: 13%;
+      }
+
+      .splash-orbit::after {
+        inset-block-end: 14%;
+        inset-inline-end: 18%;
+        width: 0.42rem;
+        height: 0.42rem;
+        background: var(--accent-violet);
+        box-shadow: 0 0 18px rgba(var(--motion-secondary-rgb), 0.95);
+      }
+
+      .splash-orbit-secondary {
+        width: min(61%, 440px);
+        border-color: rgba(var(--motion-secondary-rgb), 0.29);
+        transform: rotateX(68deg) rotateZ(55deg);
+        animation-duration: 23s;
+        animation-direction: reverse;
+      }
+
+      .splash-orbit-secondary::before {
+        background: var(--accent-rose);
+        box-shadow: 0 0 18px rgba(var(--motion-secondary-rgb), 0.95);
+      }
+
+      .splash-network {
+        position: absolute;
+        width: min(100%, 690px);
+        height: 100%;
+        overflow: visible;
+      }
+
+      .splash-network-ring {
+        fill: none;
+        stroke: rgba(255, 255, 255, 0.08);
+        stroke-width: 1;
+      }
+
+      .splash-network-ring-accent {
+        stroke: rgba(var(--motion-primary-rgb), 0.32);
+        stroke-dasharray: 3 12;
+        animation: splash-dash 16s linear infinite;
+      }
+
+      .splash-network-line {
+        fill: none;
+        stroke: rgba(var(--motion-primary-rgb), 0.34);
+        stroke-dasharray: 5 9;
+        stroke-width: 1.3;
+        animation: splash-dash 6s linear infinite;
+      }
+
+      .splash-network-line-secondary {
+        stroke: rgba(var(--motion-secondary-rgb), 0.44);
+        animation-direction: reverse;
+      }
+
+      .splash-network-node {
+        fill: #10131c;
+        stroke: var(--accent-cyan);
+        stroke-width: 2;
+        filter: drop-shadow(0 0 7px rgba(var(--motion-primary-rgb), 0.75));
+        animation: splash-node 1.9s ease-in-out infinite;
+      }
+
+      .splash-network-node-secondary {
+        stroke: var(--accent-rose);
+        filter: drop-shadow(0 0 7px rgba(var(--motion-secondary-rgb), 0.75));
+      }
+
+      .splash-core {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        width: clamp(5.5rem, 10vw, 7.25rem);
+        aspect-ratio: 1;
+        place-items: center;
+        border: 1px solid rgba(var(--motion-primary-rgb), 0.75);
+        border-radius: 28px;
+        background: linear-gradient(
+          145deg,
+          rgba(22, 25, 34, 0.94),
+          rgba(11, 13, 20, 0.9)
+        );
+        box-shadow:
+          0 0 0 10px rgba(var(--motion-primary-rgb), 0.045),
+          0 0 0 24px rgba(var(--motion-secondary-rgb), 0.035),
+          0 0 70px rgba(var(--motion-primary-rgb), 0.25),
+          inset 0 0 28px rgba(var(--motion-primary-rgb), 0.1);
+        animation: splash-core 3.6s ease-in-out infinite;
+      }
+
+      .splash-core svg {
+        width: 52%;
+        height: 52%;
+        color: var(--accent-cyan);
+        filter: drop-shadow(0 0 10px rgba(var(--motion-primary-rgb), 0.75));
+      }
+
+      .splash-equipment {
+        position: absolute;
+        z-index: 2;
+        display: grid;
+        width: clamp(8.8rem, 14vw, 10.2rem);
+        gap: 0.45rem;
+        padding: 0.72rem;
+        border: 1px solid rgba(255, 255, 255, 0.11);
+        border-radius: 13px;
+        background: linear-gradient(
+          145deg,
+          rgba(20, 24, 34, 0.88),
+          rgba(11, 14, 21, 0.82)
+        );
+        box-shadow: 0 16px 42px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(16px);
+        animation: splash-float 3.8s ease-in-out infinite;
+      }
+
+      .splash-equipment-pump {
+        inset-block-start: 9%;
+        inset-inline-start: 0;
+      }
+
+      .splash-equipment-gearbox {
+        inset-block-start: 8%;
+        inset-inline-end: 0;
+        animation-delay: -1s;
+      }
+
+      .splash-equipment-chiller {
+        inset-block-end: 9%;
+        inset-inline-start: 0;
+        animation-delay: -2s;
+      }
+
+      .splash-equipment-conveyor {
+        inset-block-end: 8%;
+        inset-inline-end: 0;
+        animation-delay: -3s;
+      }
+
+      .splash-equipment-heading,
+      .splash-equipment-art-row,
+      .splash-equipment-readout {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .splash-equipment-heading {
+        color: #8e99a9;
+        font-size: 0.51rem;
+        font-weight: 700;
+        letter-spacing: 0.11em;
+      }
+
+      .splash-equipment-status {
+        width: 0.4rem;
+        height: 0.4rem;
+        border-radius: 50%;
+        background: #75d6a5;
+        box-shadow: 0 0 12px rgba(117, 214, 165, 0.75);
+        animation: splash-status-pulse 1.5s ease-in-out infinite;
+      }
+
+      .splash-equipment-art-row {
+        justify-content: flex-start;
+        gap: 0.65rem;
+      }
+
+      .splash-equipment-art {
+        display: grid;
+        width: 2.55rem;
+        height: 2.55rem;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid rgba(var(--motion-primary-rgb), 0.22);
+        border-radius: 10px;
+        background: rgba(var(--motion-primary-rgb), 0.08);
+        color: var(--accent-cyan);
+      }
+
+      .splash-equipment-art svg {
+        width: 2.15rem;
+        height: 2.15rem;
+        overflow: visible;
+      }
+
+      .splash-equipment-stroke {
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 1.7;
+      }
+
+      .splash-equipment-fill {
+        fill: rgba(var(--motion-primary-rgb), 0.13);
+        stroke: currentColor;
+        stroke-width: 1.6;
+      }
+
+      .splash-machine-rotor {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: splash-machine-spin 3.3s linear infinite;
+      }
+
+      .splash-machine-fan {
+        animation-duration: 2.1s;
+      }
+
+      .splash-machine-gear {
+        animation-duration: 4.5s;
+        animation-direction: reverse;
+      }
+
+      .splash-equipment-name {
+        color: #f0eee8;
+        font-size: 0.6rem;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .splash-equipment-readout {
+        padding-top: 0.35rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        color: #9ca7b5;
+        font-size: 0.52rem;
+        letter-spacing: 0.04em;
+      }
+
+      .splash-equipment-value {
+        color: var(--accent-gold);
+        font-weight: 700;
+      }
+
+      .splash-footer {
+        gap: 1rem;
+        color: #7d8795;
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+      }
+
+      .splash-footer-mark {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .splash-footer-mark::before {
+        width: 2rem;
+        height: 1px;
+        background: linear-gradient(90deg, var(--accent-cyan), transparent);
+        content: "";
+      }
+
+      .splash-dismiss-btn {
+        padding: 0.55rem 0.8rem;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: #aab2c0;
+        cursor: pointer;
+        font: inherit;
+        font-size: 0.7rem;
+        transition:
+          color 0.2s ease,
+          background 0.2s ease;
+      }
+
+      .splash-dismiss-btn:hover {
+        background: rgba(255, 255, 255, 0.06);
+        color: #fff;
+      }
+
+      @keyframes splash-rise {
+        from {
+          transform: translateY(24px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @keyframes splash-logo-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes splash-machine-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      @keyframes splash-logo-satellite {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg) translateY(-26px);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg) translateY(-26px);
+        }
+      }
+
+      @keyframes splash-logo-rock {
+        0%,
+        100% {
+          transform: rotate(-8deg) scale(0.94);
+        }
+        50% {
+          transform: rotate(8deg) scale(1.05);
+        }
+      }
+
+      @keyframes splash-status-pulse {
+        0%,
+        100% {
+          opacity: 0.65;
+          box-shadow: 0 0 4px rgba(var(--motion-primary-rgb), 0.35);
+        }
+        50% {
+          opacity: 1;
+          box-shadow: 0 0 15px rgba(var(--motion-primary-rgb), 0.9);
+        }
+      }
+
+      @keyframes splash-text-shine {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      @keyframes splash-cta-glint {
+        0%,
+        15% {
+          left: -55%;
+        }
+        45%,
+        100% {
+          left: 125%;
+        }
+      }
+
+      @keyframes splash-scan {
+        0%,
+        12% {
+          left: -55%;
+          opacity: 0;
+        }
+        30% {
+          opacity: 1;
+        }
+        72%,
+        100% {
+          left: 115%;
+          opacity: 0;
+        }
+      }
+
+      @keyframes splash-orbit {
+        to {
+          transform: rotateX(68deg) rotateZ(360deg);
+        }
+      }
+
+      @keyframes splash-dash {
+        to {
+          stroke-dashoffset: -120;
+        }
+      }
+
+      @keyframes splash-node {
+        0%,
+        100% {
+          opacity: 0.55;
+          stroke-width: 1.5;
+          filter: drop-shadow(0 0 3px rgba(var(--motion-primary-rgb), 0.45));
+        }
+        50% {
+          opacity: 1;
+          stroke-width: 3.5;
+          filter: drop-shadow(0 0 12px rgba(var(--motion-primary-rgb), 1));
+        }
+      }
+
+      @keyframes splash-core {
+        0%,
+        100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-6px) scale(1.035);
+        }
+      }
+
+      @keyframes splash-float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-9px);
+        }
+      }
+
+      @keyframes splash-breathe {
+        0%,
+        100% {
+          opacity: 0.68;
+          transform: scale(0.92);
+        }
+        50% {
+          opacity: 1;
+          transform: scale(1.08);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .splash-screen {
+          padding-inline: clamp(1.25rem, 5vw, 3rem);
+        }
+
+        .splash-layout {
+          grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+          gap: 1rem;
+        }
+
+        .splash-headline {
+          font-size: clamp(3rem, 7vw, 5rem);
+        }
+
+        .splash-visual {
+          min-height: 360px;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .splash-screen {
+          padding: 1.1rem 1.2rem;
+        }
+
+        .splash-live {
+          padding: 0.42rem 0.62rem;
+          font-size: 0.55rem;
+        }
+
+        .splash-layout {
+          grid-template-columns: 1fr;
+          align-content: center;
+          gap: 0;
+        }
+
+        .splash-copy {
+          text-align: center;
+        }
+
+        .splash-kicker,
+        .splash-tags {
+          justify-content: center;
+        }
+
+        .splash-headline {
+          font-size: clamp(3rem, 13vw, 5.2rem);
+        }
+
+        .splash-description {
+          margin-inline: auto;
+          font-size: 0.92rem;
+        }
+
+        .splash-cta {
+          margin-inline: auto;
+        }
+
+        .splash-footnote {
+          font-size: 0.62rem;
+        }
+
+        .splash-visual {
+          height: min(38vh, 330px);
+          min-height: 245px;
+          margin-top: -0.4rem;
+        }
+
+        .splash-orbit {
+          width: 70%;
+        }
+
+        .splash-orbit-secondary {
+          width: 54%;
+        }
+
+        .splash-equipment {
+          width: 41%;
+          gap: 0.3rem;
+          padding: 0.5rem;
+        }
+
+        .splash-equipment-pump,
+        .splash-equipment-gearbox {
+          inset-block-start: 3%;
+        }
+
+        .splash-equipment-chiller,
+        .splash-equipment-conveyor {
+          inset-block-end: 3%;
+        }
+
+        .splash-equipment-art-row {
+          gap: 0.4rem;
+        }
+
+        .splash-equipment-art {
+          width: 2rem;
+          height: 2rem;
+          border-radius: 8px;
+        }
+
+        .splash-equipment-art svg {
+          width: 1.75rem;
+          height: 1.75rem;
+        }
+
+        .splash-equipment-name {
+          font-size: 0.54rem;
+        }
+
+        .splash-equipment-readout {
+          font-size: 0.47rem;
+        }
+
+        .splash-footer {
+          font-size: 0.57rem;
+        }
+      }
+
+      html[dir="rtl"] .splash-screen .mono {
+        font-family: "Cairo", "Plus Jakarta Sans", sans-serif;
+        letter-spacing: 0;
+      }
+
+      html[dir="rtl"] .splash-headline {
+        font-size: clamp(2.5rem, 6.4vw, 6rem);
+        letter-spacing: 0;
+        line-height: 1.24;
+      }
+
+      html[dir="rtl"] .splash-description {
+        line-height: 2;
+      }
+
+      html[dir="rtl"] .splash-equipment-name {
+        line-height: 1.45;
+      }
+
+      /* Ambient Background Orbs */
+      .ambient-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+      }
+
+      .orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(100px);
+        animation: floatOrb 18s ease-in-out infinite alternate;
+      }
+
+      .orb-1 {
+        width: 460px;
+        height: 460px;
+        background: var(--orb-1);
+        top: -120px;
+        right: -90px;
+      }
+
+      .orb-2 {
+        width: 500px;
+        height: 500px;
+        background: var(--orb-2);
+        bottom: -150px;
+        left: -110px;
+        animation-delay: -7s;
+      }
+
+      @keyframes floatOrb {
+        0% {
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          transform: translate(-40px, 45px) scale(1.14);
+        }
+      }
+
+      /* App Shell */
+      .app-shell {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar */
+      .sidebar {
+        width: 274px;
+        background: var(--bg-secondary);
+        border-inline-end: 1px solid var(--border-color);
+        padding: 1.4rem 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        transition:
+          transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.35s ease;
+        z-index: 1000;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6rem;
+        padding: 0.4rem 0.6rem 1.4rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .brand-main {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .brand-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: var(--gradient-brand);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        box-shadow: 0 6px 20px rgba(56, 189, 248, 0.32);
+        flex-shrink: 0;
+      }
+
+      .brand-title {
+        font-weight: 800;
+        font-size: 1.18rem;
+        letter-spacing: -0.02em;
+        background: var(--gradient-brand);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .brand-sub {
+        font-size: 0.74rem;
+        color: var(--text-secondary);
+        display: block;
+      }
+
+      .nav-list {
+        list-style: none;
+        margin-top: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.42rem;
+      }
+
+      .nav-btn {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.78rem;
+        padding: 0.8rem 0.95rem;
+        border-radius: 12px;
+        border: 1px solid transparent;
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 0.91rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.25s ease;
+        text-align: start;
+      }
+
+      .nav-btn:hover {
+        background: var(--bg-card-hover);
+        color: var(--text-primary);
+        transform: translateX(3px);
+      }
+
+      html[dir="rtl"] .nav-btn:hover {
+        transform: translateX(-3px);
+      }
+
+      .nav-btn.active {
+        background: linear-gradient(
+          90deg,
+          rgba(56, 189, 248, 0.14),
+          rgba(168, 85, 247, 0.12)
+        );
+        border-color: var(--border-glow);
+        color: var(--text-primary);
+        box-shadow: 0 4px 18px rgba(56, 189, 248, 0.12);
+      }
+
+      .nav-btn.active i {
+        color: var(--accent-cyan);
+      }
+
+      .gateway-status-box {
+        padding: 0.95rem;
+        border-radius: 14px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        font-size: 0.8rem;
+      }
+
+      .pulse-dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--accent-emerald);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+        animation: pulseRing 2s infinite;
+        margin-inline-end: 6px;
+      }
+
+      @keyframes pulseRing {
+        0% {
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 9px rgba(16, 185, 129, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+        }
+      }
+
+      /* Main Content Area */
+      .main-area {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Topbar */
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        background: rgba(5, 8, 17, 0.76);
+        border-bottom: 1px solid var(--border-color);
+        padding: 0.88rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      [data-mode="light"] .topbar {
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        place-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .page-heading {
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+      }
+
+      .theme-switcher {
+        position: relative;
+      }
+
+      .theme-menu {
+        position: absolute;
+        top: calc(100% + 0.65rem);
+        inset-inline-end: 0;
+        z-index: 100;
+        display: none;
+        min-width: 264px;
+        max-height: min(70vh, 360px);
+        padding: 0.45rem;
+        border: 1px solid var(--border-color);
+        border-radius: 15px;
+        background: var(--bg-secondary);
+        box-shadow: var(--shadow-card);
+        overflow-y: auto;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .theme-menu.open {
+        display: grid;
+        gap: 0.35rem;
+        animation: fadeSlideUp 0.2s ease-out;
+      }
+
+      .theme-mode-switch {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.3rem;
+        padding: 0.25rem;
+        border: 1px solid var(--border-color);
+        border-radius: 11px;
+        background: var(--bg-card);
+      }
+
+      .theme-mode-option {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.5rem 0.45rem;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .theme-mode-option[aria-pressed="true"] {
+        border-color: var(--border-glow);
+        background: var(--bg-card-hover);
+        color: var(--text-primary);
+      }
+
+      .theme-options-list {
+        display: grid;
+        gap: 0.25rem;
+      }
+
+      .theme-option {
+        display: flex;
+        align-items: center;
+        gap: 0.7rem;
+        width: 100%;
+        padding: 0.65rem 0.7rem;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 0.84rem;
+        font-weight: 700;
+        text-align: start;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          border-color 0.2s ease,
+          color 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      .theme-option:hover,
+      .theme-option[aria-pressed="true"] {
+        border-color: var(--border-glow);
+        background: var(--bg-card-hover);
+        color: var(--text-primary);
+      }
+
+      .theme-option:hover {
+        transform: translateX(2px);
+      }
+
+      .theme-swatch {
+        width: 25px;
+        height: 25px;
+        flex: 0 0 25px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        box-shadow: 0 3px 9px rgba(0, 0, 0, 0.2);
+      }
+
+      .theme-swatch-navy {
+        background: linear-gradient(
+          135deg,
+          #10264b 0 52%,
+          #8ab3ff 52% 76%,
+          #d8be82 76%
+        );
+      }
+
+      .theme-swatch-burgundy {
+        background: linear-gradient(
+          135deg,
+          #171111 0 48%,
+          #a62f4e 48% 76%,
+          #899064 76%
+        );
+      }
+
+      .theme-swatch-navy-orange {
+        background: linear-gradient(
+          135deg,
+          #10243b 0 48%,
+          #ff994f 48% 76%,
+          #79aee0 76%
+        );
+      }
+
+      .theme-swatch-gold-red {
+        background: linear-gradient(
+          135deg,
+          #241719 0 42%,
+          #d4af37 42% 74%,
+          #bd2d45 74%
+        );
+      }
+
+      .theme-swatch-graphite-teal {
+        background: linear-gradient(
+          135deg,
+          #192229 0 48%,
+          #4ccdc2 48% 76%,
+          #92a9cf 76%
+        );
+      }
+
+      .theme-check {
+        width: 16px;
+        height: 16px;
+        margin-inline-start: auto;
+        opacity: 0;
+        color: var(--accent-emerald);
+      }
+
+      .theme-option[aria-pressed="true"] .theme-check {
+        opacity: 1;
+      }
+
+      .icon-pill-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.52rem 0.88rem;
+        border-radius: 11px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-card);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+      }
+
+      .icon-pill-btn:hover {
+        border-color: var(--border-glow);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(56, 189, 248, 0.16);
+      }
+
+      /* Container & Views */
+      .content-wrapper {
+        padding: 1.5rem;
+        max-width: 1440px;
+        width: 100%;
+        margin: 0 auto;
+      }
+
+      .view-section {
+        display: none;
+        animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      .view-section.active {
+        display: block;
+      }
+
+      @keyframes fadeSlideUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* KPI Grid */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.15rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .glass-card {
+        background: var(--bg-card);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border-color);
+        border-radius: 18px;
+        padding: 1.25rem;
+        box-shadow: var(--shadow-card);
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      .kpi-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.75rem;
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .kpi-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+      }
+
+      .kpi-value {
+        font-size: 1.78rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.3rem;
+      }
+
+      .kpi-trend {
+        font-size: 0.78rem;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      /* Charts Grid */
+      .charts-grid-2 {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .charts-grid-single {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .charts-grid-equal {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .card-title-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+
+      .card-title {
+        font-size: 1rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .chart-box {
+        position: relative;
+        height: 270px;
+        width: 100%;
+      }
+
+      /* Devices Table & Controls */
+      .table-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.85rem;
+        margin-bottom: 1rem;
+      }
+
+      .control-group {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+      }
+
+      .styled-input,
+      .styled-select {
+        padding: 0.52rem 0.85rem;
+        border-radius: 10px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        font-family: inherit;
+        font-size: 0.85rem;
+        outline: none;
+        transition: border-color 0.25s;
+      }
+
+      .styled-input:focus,
+      .styled-select:focus {
+        border-color: var(--accent-cyan);
+      }
+
+      .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 720px;
+        text-align: start;
+      }
+
+      th,
+      td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--border-color);
+        font-size: 0.86rem;
+      }
+
+      th {
+        background: rgba(148, 163, 184, 0.06);
+        color: var(--text-secondary);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      tr:last-child td {
+        border-bottom: none;
+      }
+
+      tr:hover td {
+        background: rgba(56, 189, 248, 0.04);
+      }
+
+      /* Status Badges */
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding: 0.26rem 0.68rem;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .badge-normal {
+        background: rgba(16, 185, 129, 0.14);
+        color: var(--accent-emerald);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+      }
+
+      .badge-warning {
+        background: rgba(251, 191, 36, 0.14);
+        color: var(--accent-gold);
+        border: 1px solid rgba(251, 191, 36, 0.32);
+      }
+
+      .badge-critical {
+        background: rgba(244, 63, 94, 0.16);
+        color: var(--accent-rose);
+        border: 1px solid rgba(244, 63, 94, 0.35);
+        animation: pulseBadge 1.8s infinite;
+      }
+
+      @keyframes pulseBadge {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.65;
+        }
+      }
+
+      /* Pagination */
+      .pagination-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1rem;
+        font-size: 0.84rem;
+        color: var(--text-secondary);
+      }
+
+      .page-btns {
+        display: flex;
+        gap: 0.4rem;
+      }
+
+      .page-btn {
+        padding: 0.4rem 0.78rem;
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        background: var(--bg-secondary);
+        color: var(--text-primary);
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 600;
+      }
+
+      .page-btn.active-page {
+        background: var(--gradient-brand);
+        color: #fff;
+        border-color: transparent;
+      }
+
+      /* Interactive Mesh Topology Canvas */
+      .mesh-stage {
+        position: relative;
+        height: 360px;
+        border-radius: 16px;
+        background: radial-gradient(
+          circle at center,
+          rgba(56, 189, 248, 0.08) 0%,
+          transparent 72%
+        );
+        border: 1px solid var(--border-color);
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mesh-svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .mesh-link {
+        stroke: var(--accent-cyan);
+        stroke-width: 2;
+        stroke-dasharray: 6 6;
+        opacity: 0.55;
+        animation: flowDash 1.6s linear infinite;
+      }
+
+      @keyframes flowDash {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+
+      .mesh-node-g {
+        cursor: pointer;
+        transition: transform 0.25s ease;
+      }
+
+      .mesh-node-g:hover {
+        filter: drop-shadow(0 0 6px rgba(var(--motion-primary-rgb), 0.38));
+      }
+
+      /* Benchmark Highlight Banner */
+      .benchmark-hero {
+        background: linear-gradient(
+          135deg,
+          rgba(56, 189, 248, 0.12),
+          rgba(168, 85, 247, 0.15)
+        );
+        border: 1px solid var(--border-glow);
+        border-radius: 18px;
+        padding: 1.4rem;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Mobile Drawer Backdrop */
+      .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 8, 17, 0.68);
+        z-index: 1000;
+      }
+
+      .sidebar-backdrop.show {
+        display: block;
+      }
+
+      /* Responsive Media Queries */
+      @media (max-width: 1100px) {
+        .kpi-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .charts-grid-2,
+        .charts-grid-equal {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 820px) {
+        .sidebar {
+          position: fixed;
+          top: 0;
+          bottom: 0;
+          inset-inline-start: 0;
+          background: var(--bg-secondary);
+          box-shadow: 12px 0 36px rgba(0, 0, 0, 0.78);
+          transform: translateX(-105%);
+          z-index: 1001;
+        }
+        html[dir="rtl"] .sidebar {
+          transform: translateX(105%);
+        }
+        .sidebar.open {
+          transform: translateX(0) !important;
+        }
+        .mobile-menu-btn {
+          display: grid;
+        }
+        .mobile-close-btn {
+          display: grid !important;
+        }
+        .content-wrapper {
+          padding: 1rem;
+        }
+        .topbar {
+          padding: 0.75rem 1rem;
+        }
+        .page-heading {
+          font-size: 1rem;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .kpi-grid {
+          grid-template-columns: 1fr;
+        }
+        .icon-pill-btn span.btn-label {
+          display: none;
+        }
+      }
+
+      /* Burgundy, olive and warm neutrals */
+      html {
+        scroll-behavior: smooth;
+        scrollbar-color: var(--accent-emerald) var(--bg-secondary);
+      }
+
+      ::selection {
+        background: rgba(var(--motion-primary-rgb), 0.38);
+        color: var(--text-primary);
+      }
+
+      .ambient-bg::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(var(--grid-rgb), 0.045) 1px, transparent 1px),
+          linear-gradient(
+            90deg,
+            rgba(var(--grid-rgb), 0.045) 1px,
+            transparent 1px
+          );
+        background-size: 42px 42px;
+        mask-image: linear-gradient(to bottom, black, transparent 95%);
+        animation: gridDrift 18s linear infinite;
+      }
+
+      @keyframes gridDrift {
+        to {
+          background-position: 42px 42px;
+        }
+      }
+
+      .ambient-bg::after {
+        content: "";
+        position: absolute;
+        top: 18%;
+        inset-inline-start: -80%;
+        width: 76%;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(var(--motion-primary-rgb), 0.06),
+          rgba(var(--motion-primary-rgb), 0.82),
+          rgba(var(--motion-secondary-rgb), 0.58),
+          transparent
+        );
+        box-shadow: 0 0 20px rgba(var(--motion-primary-rgb), 0.34);
+        transform: rotate(-15deg);
+        animation: beamGlide 10s ease-in-out infinite;
+      }
+
+      @keyframes beamGlide {
+        0% {
+          top: 16%;
+          inset-inline-start: -80%;
+          opacity: 0;
+          transform: rotate(-15deg) scaleX(0.55);
+        }
+        18% {
+          opacity: 0.9;
+        }
+        62% {
+          opacity: 0.72;
+        }
+        100% {
+          top: 78%;
+          inset-inline-start: 112%;
+          opacity: 0;
+          transform: rotate(-15deg) scaleX(0.72);
+        }
+      }
+
+      .orb {
+        filter: blur(105px);
+        opacity: 0.9;
+      }
+
+      .motion-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0.9;
+        pointer-events: none;
+      }
+
+      [data-mode="light"] .motion-canvas {
+        opacity: 0.36;
+      }
+
+      .topbar {
+        background: var(--bg-topbar);
+      }
+
+      .brand-icon {
+        box-shadow: 0 6px 22px rgba(var(--motion-primary-rgb), 0.38);
+      }
+
+      [data-mode="light"] .topbar {
+        background: var(--bg-topbar);
+      }
+
+      .glass-card {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background:
+          linear-gradient(145deg, rgba(255, 255, 255, 0.035), transparent 48%),
+          var(--bg-card);
+        animation: cardArrive 0.65s both;
+      }
+
+      .glass-card > * {
+        position: relative;
+        z-index: 2;
+      }
+
+      .glass-card::before {
+        content: "";
+        position: absolute;
+        inset: 0 14% auto;
+        z-index: 1;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent-cyan),
+          var(--accent-gold),
+          transparent
+        );
+        opacity: 0.7;
+        pointer-events: none;
+      }
+
+      .glass-card::after {
+        content: "";
+        position: absolute;
+        inset-block: -40%;
+        inset-inline-start: -60%;
+        z-index: 1;
+        width: 42%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 245, 232, 0.16),
+          transparent
+        );
+        opacity: 0;
+        transform: skewX(-18deg);
+        pointer-events: none;
+      }
+
+      @keyframes cardShine {
+        0% {
+          opacity: 0;
+          inset-inline-start: -60%;
+        }
+        25% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          inset-inline-start: 125%;
+        }
+      }
+
+      .kpi-grid .glass-card:nth-child(2) {
+        animation-delay: 80ms;
+      }
+
+      .kpi-grid .glass-card:nth-child(3) {
+        animation-delay: 160ms;
+      }
+
+      .kpi-grid .glass-card:nth-child(4) {
+        animation-delay: 240ms;
+      }
+
+      @keyframes kpiIconPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        45% {
+          transform: scale(1.2);
+        }
+        72% {
+          transform: scale(0.96);
+        }
+      }
+
+      @keyframes cardArrive {
+        from {
+          opacity: 0;
+          translate: 0 14px;
+        }
+        to {
+          opacity: 1;
+          translate: 0 0;
+        }
+      }
+
+      .kpi-icon {
+        transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      .nav-btn.active {
+        background: linear-gradient(
+          100deg,
+          rgba(var(--motion-primary-rgb), 0.2),
+          rgba(var(--motion-secondary-rgb), 0.14)
+        );
+      }
+
+      .kpi-grid .kpi-icon {
+        background: rgba(var(--motion-secondary-rgb), 0.18) !important;
+      }
+
+      [data-theme="navy"][data-mode="dark"]
+        .kpi-grid
+        .glass-card:nth-child(1)
+        .kpi-icon {
+        background: rgba(41, 182, 246, 0.18) !important;
+      }
+
+      [data-theme="navy"][data-mode="dark"]
+        .kpi-grid
+        .glass-card:nth-child(2)
+        .kpi-icon {
+        background: rgba(0, 201, 149, 0.17) !important;
+      }
+
+      [data-theme="navy"][data-mode="dark"]
+        .kpi-grid
+        .glass-card:nth-child(3)
+        .kpi-icon {
+        background: rgba(255, 56, 95, 0.17) !important;
+      }
+
+      [data-theme="navy"][data-mode="dark"]
+        .kpi-grid
+        .glass-card:nth-child(4)
+        .kpi-icon {
+        background: rgba(168, 85, 247, 0.18) !important;
+      }
+
+      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+        .glass-card:hover {
+          transform: translateY(-2px) scale(1.004);
+          border-color: var(--border-glow);
+          box-shadow:
+            var(--shadow-card),
+            0 0 22px rgba(var(--motion-primary-rgb), 0.12);
+        }
+
+        .glass-card:hover::after {
+          animation: cardShine 0.9s ease-out;
+        }
+
+        .glass-card:hover .kpi-icon {
+          transform: rotate(-8deg) scale(1.1);
+        }
+
+        .glass-card:hover .kpi-icon svg {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: kpiIconPulse 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+      }
+
+      .icon-pill-btn:hover,
+      .page-btn:hover {
+        border-color: var(--border-glow);
+        box-shadow: 0 8px 24px rgba(var(--motion-primary-rgb), 0.22);
+        transform: translateY(-2px);
+      }
+
+      .mesh-stage {
+        background:
+          radial-gradient(
+            circle at 50% 45%,
+            rgba(var(--motion-primary-rgb), 0.18),
+            transparent 58%
+          ),
+          linear-gradient(
+            145deg,
+            rgba(var(--motion-secondary-rgb), 0.08),
+            transparent 60%
+          );
+      }
+
+      .mesh-node-g circle {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: nodeBreathe 2.2s ease-in-out infinite;
+      }
+
+      .mesh-node-g:nth-of-type(3n) circle {
+        animation-delay: -1.2s;
+      }
+
+      @keyframes nodeBreathe {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 2px rgba(var(--motion-primary-rgb), 0.18));
+        }
+        50% {
+          filter: drop-shadow(0 0 7px rgba(var(--motion-primary-rgb), 0.42));
+        }
+      }
+
+      .benchmark-hero {
+        background:
+          radial-gradient(
+            ellipse at 100% 0%,
+            rgba(var(--motion-secondary-rgb), 0.22),
+            transparent 52%
+          ),
+          linear-gradient(
+            120deg,
+            rgba(var(--motion-primary-rgb), 0.17),
+            rgba(var(--grid-rgb), 0.1)
+          );
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+
+        .splash-network animateMotion {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="splash-screen" id="splashScreen">
+      <header class="splash-topline">
+        <div class="splash-brand">
+          <span class="splash-brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none">
+              <path
+                d="M24 4L41 14V34L24 44L7 34V14L24 4Z"
+                stroke="var(--accent-cyan)"
+                stroke-width="2"
+              />
+              <circle cx="24" cy="24" r="5" fill="var(--accent-violet)" />
+              <path
+                d="M24 10V18M24 30V38M11 17L18 21M30 27L37 31M37 17L30 21M18 27L11 31"
+                stroke="var(--accent-gold)"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </span>
+          <span>PULSE<span class="splash-brand-accent">MESH</span> AI</span>
+        </div>
+        <div class="splash-live mono">
+          <span class="splash-live-dot"></span>
+          <span data-i18n="introLiveStatus">SYSTEM ONLINE</span>
+        </div>
+      </header>
+
+      <div class="splash-layout">
+        <section class="splash-copy">
+          <div class="splash-kicker mono">
+            <span class="splash-kicker-mark"></span>
+            <span data-i18n="introKicker">INDUSTRIAL INTELLIGENCE / LIVE</span>
+          </div>
+          <h1 class="splash-headline" id="splashHeadline">
+            <span data-i18n="introHeadlineTop">Predict the</span>
+            <span class="splash-headline-accent" data-i18n="introHeadlineAccent"
+              >unexpected.</span
+            >
+          </h1>
+          <p class="splash-description" data-i18n="introDescription">
+            Smart sensors watch pumps, chillers and production lines—catching
+            faults before downtime begins.
+          </p>
+          <div class="splash-tags">
+            <span class="splash-tag" data-i18n="introFeatureEdge">Edge AI</span>
+            <span class="splash-tag" data-i18n="introFeatureFed"
+              >Federated learning</span
+            >
+            <span class="splash-tag" data-i18n="introFeatureMesh"
+              >Live machine mesh</span
+            >
+          </div>
+          <button class="splash-cta" type="button" onclick="dismissSplash()">
+            <span data-i18n="introCta">Enter the control room</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 12h14M13 5l7 7-7 7"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <p class="splash-footnote mono" data-i18n="introFootnote">
+            24 machines connected &bull; AI inference under 8ms
+          </p>
+        </section>
+
+        <div class="splash-visual" aria-hidden="true">
+          <div class="splash-visual-glow"></div>
+          <div class="splash-orbit"></div>
+          <div class="splash-orbit splash-orbit-secondary"></div>
+          <svg class="splash-network" viewBox="0 0 720 580" fill="none">
+            <circle class="splash-network-ring" cx="360" cy="290" r="210" />
+            <circle
+              class="splash-network-ring splash-network-ring-accent"
+              cx="360"
+              cy="290"
+              r="168"
+            />
+            <path class="splash-network-line" d="M360 290L183 151L115 244" />
+            <path
+              class="splash-network-line splash-network-line-secondary"
+              d="M360 290L548 155L611 258"
+            />
+            <path class="splash-network-line" d="M360 290L202 425L108 356" />
+            <path
+              class="splash-network-line splash-network-line-secondary"
+              d="M360 290L530 423L623 351"
+            />
+            <path class="splash-network-line" d="M183 151L360 109L548 155" />
+            <path
+              class="splash-network-line splash-network-line-secondary"
+              d="M202 425L360 478L530 423"
+            />
+            <path class="splash-network-line" d="M115 244L360 290L108 356" />
+            <path
+              class="splash-network-line splash-network-line-secondary"
+              d="M611 258L360 290L623 351"
+            />
+            <circle class="splash-network-node" cx="183" cy="151" r="5" />
+            <circle
+              class="splash-network-node splash-network-node-secondary"
+              cx="115"
+              cy="244"
+              r="4"
+              style="animation-delay: -1s"
+            />
+            <circle
+              class="splash-network-node"
+              cx="548"
+              cy="155"
+              r="5"
+              style="animation-delay: -1.6s"
+            />
+            <circle
+              class="splash-network-node splash-network-node-secondary"
+              cx="611"
+              cy="258"
+              r="4"
+              style="animation-delay: -0.5s"
+            />
+            <circle
+              class="splash-network-node"
+              cx="202"
+              cy="425"
+              r="5"
+              style="animation-delay: -2s"
+            />
+            <circle
+              class="splash-network-node splash-network-node-secondary"
+              cx="108"
+              cy="356"
+              r="4"
+              style="animation-delay: -1.4s"
+            />
+            <circle
+              class="splash-network-node"
+              cx="530"
+              cy="423"
+              r="5"
+              style="animation-delay: -0.8s"
+            />
+            <circle
+              class="splash-network-node splash-network-node-secondary"
+              cx="623"
+              cy="351"
+              r="4"
+              style="animation-delay: -2.2s"
+            />
+            <circle
+              class="splash-network-node"
+              cx="360"
+              cy="109"
+              r="4"
+              style="animation-delay: -0.6s"
+            />
+            <circle
+              class="splash-network-node splash-network-node-secondary"
+              cx="360"
+              cy="478"
+              r="4"
+              style="animation-delay: -1.8s"
+            />
+            <circle r="4" fill="var(--accent-gold)">
+              <animateMotion
+                dur="3.6s"
+                repeatCount="indefinite"
+                path="M183 151L360 290L548 155"
+              />
+            </circle>
+            <circle r="3.5" fill="var(--accent-rose)">
+              <animateMotion
+                dur="4.3s"
+                begin="-1.7s"
+                repeatCount="indefinite"
+                path="M202 425L360 290L611 258"
+              />
+            </circle>
+          </svg>
+          <div class="splash-core">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect
+                x="15"
+                y="15"
+                width="34"
+                height="34"
+                rx="8"
+                stroke="currentColor"
+                stroke-width="2"
+              />
+              <path
+                d="M24 25h16v14H24zM32 9v6M32 49v6M9 32h6M49 32h6M16 16l4 4M44 44l4 4M48 16l-4 4M20 44l-4 4"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="32" cy="32" r="3" fill="var(--accent-gold)" />
+            </svg>
+          </div>
+          <div class="splash-equipment splash-equipment-pump">
+            <div class="splash-equipment-heading mono">
+              <span>NODE 01</span><span class="splash-equipment-status"></span>
+            </div>
+            <div class="splash-equipment-art-row">
+              <span class="splash-equipment-art">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path
+                    class="splash-equipment-stroke"
+                    d="M5 54h54M11 48v-7h9M49 34h9v-9h2"
+                  />
+                  <path
+                    class="splash-equipment-stroke"
+                    d="M19 41V30c0-5 4-9 9-9h8"
+                  />
+                  <circle
+                    class="splash-equipment-fill"
+                    cx="37"
+                    cy="34"
+                    r="13"
+                  />
+                  <g class="splash-machine-rotor">
+                    <circle
+                      class="splash-equipment-stroke"
+                      cx="37"
+                      cy="34"
+                      r="8"
+                    />
+                    <path
+                      class="splash-equipment-stroke"
+                      d="M37 27v14M30 34h14M32 29l10 10M42 29L32 39"
+                    />
+                  </g>
+                  <path class="splash-equipment-stroke" d="M15 22v-8h8" />
+                </svg>
+              </span>
+              <span class="splash-equipment-name" data-i18n="introAssetPump"
+                >Centrifugal pump</span
+              >
+            </div>
+            <div class="splash-equipment-readout mono">
+              <span data-i18n="introReadingMse">MSE</span>
+              <span class="splash-equipment-value">0.014</span>
+            </div>
+          </div>
+
+          <div class="splash-equipment splash-equipment-gearbox">
+            <div class="splash-equipment-heading mono">
+              <span>NODE 03</span><span class="splash-equipment-status"></span>
+            </div>
+            <div class="splash-equipment-art-row">
+              <span class="splash-equipment-art">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect
+                    class="splash-equipment-fill"
+                    x="8"
+                    y="16"
+                    width="48"
+                    height="36"
+                    rx="7"
+                  />
+                  <path
+                    class="splash-equipment-stroke"
+                    d="M15 16v-5h8v5M46 52v5h7v-5M8 34H4M56 34h4"
+                  />
+                  <g class="splash-machine-rotor splash-machine-gear">
+                    <circle
+                      class="splash-equipment-stroke"
+                      cx="33"
+                      cy="34"
+                      r="12"
+                    />
+                    <circle
+                      class="splash-equipment-stroke"
+                      cx="33"
+                      cy="34"
+                      r="4"
+                    />
+                    <path
+                      class="splash-equipment-stroke"
+                      d="M33 18v5M33 45v5M17 34h5M44 34h5M22 23l4 4M40 41l4 4M44 23l-4 4M26 41l-4 4"
+                    />
+                  </g>
+                </svg>
+              </span>
+              <span class="splash-equipment-name" data-i18n="introAssetGearbox"
+                >Gearbox</span
+              >
+            </div>
+            <div class="splash-equipment-readout mono">
+              <span data-i18n="introReadingRssi">RSSI</span>
+              <span class="splash-equipment-value">-61 dBm</span>
+            </div>
+          </div>
+
+          <div class="splash-equipment splash-equipment-chiller">
+            <div class="splash-equipment-heading mono">
+              <span>NODE 02</span><span class="splash-equipment-status"></span>
+            </div>
+            <div class="splash-equipment-art-row">
+              <span class="splash-equipment-art">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <rect
+                    class="splash-equipment-fill"
+                    x="10"
+                    y="8"
+                    width="44"
+                    height="48"
+                    rx="5"
+                  />
+                  <path
+                    class="splash-equipment-stroke"
+                    d="M16 14h5M16 20h5M16 26h5M16 32h5M16 38h5M16 44h5M16 50h5"
+                  />
+                  <g class="splash-machine-rotor splash-machine-fan">
+                    <circle
+                      class="splash-equipment-stroke"
+                      cx="37"
+                      cy="32"
+                      r="13"
+                    />
+                    <path
+                      class="splash-equipment-stroke"
+                      d="M37 30c-1-8 2-11 5-10 4 2 0 8-3 12 7-5 11-4 11-1 0 4-7 4-11 2 6 6 5 10 2 11-4 1-5-6-4-10-4 8-8 9-10 6-2-4 4-7 8-8-9 0-12-3-10-6 2-4 8 0 12 4Z"
+                      fill="rgba(var(--motion-primary-rgb),0.18)"
+                    />
+                  </g>
+                </svg>
+              </span>
+              <span class="splash-equipment-name" data-i18n="introAssetChiller"
+                >HVAC chiller</span
+              >
+            </div>
+            <div class="splash-equipment-readout mono">
+              <span data-i18n="introReadingChannels">CHANNELS</span>
+              <span
+                class="splash-equipment-value"
+                data-i18n="introReadingActive"
+                >03 ACTIVE</span
+              >
+            </div>
+          </div>
+
+          <div class="splash-equipment splash-equipment-conveyor">
+            <div class="splash-equipment-heading mono">
+              <span>NODE 04</span><span class="splash-equipment-status"></span>
+            </div>
+            <div class="splash-equipment-art-row">
+              <span class="splash-equipment-art">
+                <svg viewBox="0 0 64 64" fill="none">
+                  <path
+                    class="splash-equipment-stroke"
+                    d="M6 48h52M11 52v4M53 52v4M9 43h46"
+                  />
+                  <rect
+                    class="splash-equipment-fill"
+                    x="12"
+                    y="20"
+                    width="34"
+                    height="23"
+                    rx="5"
+                  />
+                  <path
+                    class="splash-equipment-stroke"
+                    d="M18 25v13M23 23v17M28 22v19M33 22v19"
+                  />
+                  <g class="splash-machine-rotor">
+                    <circle
+                      class="splash-equipment-fill"
+                      cx="45"
+                      cy="31"
+                      r="9"
+                    />
+                    <circle
+                      class="splash-equipment-stroke"
+                      cx="45"
+                      cy="31"
+                      r="4"
+                    />
+                    <path
+                      class="splash-equipment-stroke"
+                      d="M45 22v5M45 35v5M36 31h5M49 31h5"
+                    />
+                  </g>
+                  <path class="splash-equipment-stroke" d="M46 31h12" />
+                </svg>
+              </span>
+              <span class="splash-equipment-name" data-i18n="introAssetConveyor"
+                >Conveyor drive</span
+              >
+            </div>
+            <div class="splash-equipment-readout mono">
+              <span data-i18n="introReadingStatus">STATUS</span>
+              <span
+                class="splash-equipment-value"
+                data-i18n="introReadingRunning"
+                >RUNNING</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="splash-footer mono">
+        <span class="splash-footer-mark" data-i18n="introFooter"
+          >EDGE AI / FEDPROX / INDUSTRIAL IOT</span
+        >
+        <button
+          class="splash-dismiss-btn"
+          type="button"
+          onclick="dismissSplash()"
+          data-i18n="introSkip"
+        >
+          Skip intro
+        </button>
+      </footer>
+    </div>
+
+    <!-- Ambient Aurora Motion Graphics -->
+    <div class="ambient-bg">
+      <canvas
+        class="motion-canvas"
+        id="motionCanvas"
+        aria-hidden="true"
+      ></canvas>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+    </div>
+
+    <div class="app-shell">
+      <!-- Mobile Backdrop -->
+      <div
+        class="sidebar-backdrop"
+        id="sidebarBackdrop"
+        onclick="toggleSidebar(false)"
+      ></div>
+
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar" id="sidebar">
+        <div>
+          <div class="brand">
+            <div class="brand-main">
+              <div class="brand-icon">
+                <i data-lucide="cpu"></i>
+              </div>
+              <div>
+                <div class="brand-title">PulseMesh AI</div>
+                <span class="brand-sub" data-i18n="brandSub"
+                  >TinyML & FedProx IIoT Platform</span
+                >
+              </div>
+            </div>
+            <button
+              class="mobile-menu-btn mobile-close-btn"
+              style="display: none"
+              onclick="toggleSidebar(false)"
+              aria-label="Close Menu"
+            >
+              <i data-lucide="x"></i>
+            </button>
+          </div>
+
+          <ul class="nav-list">
+            <li>
+              <button
+                class="nav-btn active"
+                onclick="switchView('overview', this)"
+              >
+                <i data-lucide="layout-dashboard"></i>
+                <span data-i18n="navOverview">Fleet Overview</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" onclick="switchView('mesh', this)">
+                <i data-lucide="share-2"></i>
+                <span data-i18n="navMesh">Mesh Topology Map</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" onclick="switchView('telemetry', this)">
+                <i data-lucide="activity"></i>
+                <span data-i18n="navTelemetry">DSP & TinyML Telemetry</span>
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" onclick="switchView('federated', this)">
+                <i data-lucide="network"></i>
+                <span data-i18n="navFederated"
+                  >Federated Learning (FedProx)</span
+                >
+              </button>
+            </li>
+            <li>
+              <button class="nav-btn" onclick="switchView('benchmark', this)">
+                <i data-lucide="award"></i>
+                <span data-i18n="navBenchmark">Academic Benchmarks</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="gateway-status-box">
+          <div style="font-weight: 700; margin-bottom: 4px">
+            <span class="pulse-dot"></span>
+            <span data-i18n="gatewayTitle">Raspberry Pi 5 Gateway Online</span>
+          </div>
+          <div
+            class="mono"
+            style="font-size: 0.74rem; color: var(--text-secondary)"
+          >
+            MQTT: 1883 | WS: 9001<br />
+            ESP-WIFI-MESH: Active (25 Hops)
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <div class="main-area">
+        <!-- Top Header -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              class="mobile-menu-btn"
+              onclick="toggleSidebar(true)"
+              aria-label="Menu"
+            >
+              <i data-lucide="menu"></i>
+            </button>
+            <h1 class="page-heading" id="headerTitle" data-i18n="navOverview">
+              Fleet Overview
+            </h1>
+          </div>
+
+          <div class="topbar-actions">
+            <button
+              class="icon-pill-btn"
+              onclick="replaySplash()"
+              title="Replay Team Motion Intro"
+            >
+              <i data-lucide="sparkles" style="color: var(--accent-gold)"></i>
+              <span class="btn-label" data-i18n="introBtn">Intro</span>
+            </button>
+
+            <button
+              class="icon-pill-btn"
+              onclick="toggleLanguage()"
+              id="langToggleBtn"
+              title="Change Language"
+            >
+              <i data-lucide="languages"></i>
+              <span id="langLabel">العربية</span>
+            </button>
+
+            <div class="theme-switcher" id="themeSwitcher">
+              <button
+                class="icon-pill-btn"
+                type="button"
+                onclick="toggleThemeMenu()"
+                id="themeMenuButton"
+                aria-expanded="false"
+                aria-controls="themeMenu"
+                aria-label="Choose a color theme"
+                title="Choose a color theme"
+              >
+                <i data-lucide="palette"></i>
+                <span class="btn-label" data-i18n="themes">Themes</span>
+              </button>
+              <div
+                class="theme-menu"
+                id="themeMenu"
+                role="group"
+                aria-label="Theme and appearance options"
+              >
+                <div
+                  class="theme-mode-switch"
+                  id="themeModeSwitch"
+                  role="group"
+                  aria-label="Theme mode"
+                >
+                  <button
+                    class="theme-mode-option"
+                    type="button"
+                    data-mode-option="dark"
+                    aria-pressed="true"
+                    onclick="setThemeMode('dark')"
+                  >
+                    <i data-lucide="moon" aria-hidden="true"></i>
+                    <span data-i18n="darkMode">Dark</span>
+                  </button>
+                  <button
+                    class="theme-mode-option"
+                    type="button"
+                    data-mode-option="light"
+                    aria-pressed="false"
+                    onclick="setThemeMode('light')"
+                  >
+                    <i data-lucide="sun" aria-hidden="true"></i>
+                    <span data-i18n="lightMode">Light</span>
+                  </button>
+                </div>
+                <div
+                  class="theme-options-list"
+                  role="group"
+                  aria-label="Color palettes"
+                >
+                  <button
+                    class="theme-option"
+                    type="button"
+                    data-theme-option="navy"
+                    aria-pressed="true"
+                    onclick="setTheme('navy')"
+                  >
+                    <span
+                      class="theme-swatch theme-swatch-navy"
+                      aria-hidden="true"
+                    ></span>
+                    <span data-i18n="themeNavy">Midnight Navy</span>
+                    <i
+                      class="theme-check"
+                      data-lucide="check"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                  <button
+                    class="theme-option"
+                    type="button"
+                    data-theme-option="navy-orange"
+                    aria-pressed="false"
+                    onclick="setTheme('navy-orange')"
+                  >
+                    <span
+                      class="theme-swatch theme-swatch-navy-orange"
+                      aria-hidden="true"
+                    ></span>
+                    <span data-i18n="themeNavyOrange">Navy &amp; Orange</span>
+                    <i
+                      class="theme-check"
+                      data-lucide="check"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                  <button
+                    class="theme-option"
+                    type="button"
+                    data-theme-option="gold-red"
+                    aria-pressed="false"
+                    onclick="setTheme('gold-red')"
+                  >
+                    <span
+                      class="theme-swatch theme-swatch-gold-red"
+                      aria-hidden="true"
+                    ></span>
+                    <span data-i18n="themeGoldRed">Gold &amp; Ruby</span>
+                    <i
+                      class="theme-check"
+                      data-lucide="check"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                  <button
+                    class="theme-option"
+                    type="button"
+                    data-theme-option="burgundy"
+                    aria-pressed="false"
+                    onclick="setTheme('burgundy')"
+                  >
+                    <span
+                      class="theme-swatch theme-swatch-burgundy"
+                      aria-hidden="true"
+                    ></span>
+                    <span data-i18n="themeBurgundy">Burgundy &amp; Olive</span>
+                    <i
+                      class="theme-check"
+                      data-lucide="check"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                  <button
+                    class="theme-option"
+                    type="button"
+                    data-theme-option="graphite-teal"
+                    aria-pressed="false"
+                    onclick="setTheme('graphite-teal')"
+                  >
+                    <span
+                      class="theme-swatch theme-swatch-graphite-teal"
+                      aria-hidden="true"
+                    ></span>
+                    <span data-i18n="themeGraphiteTeal"
+                      >Graphite &amp; Aqua</span
+                    >
+                    <i
+                      class="theme-check"
+                      data-lucide="check"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="content-wrapper">
+          <!-- ================= 1. OVERVIEW VIEW ================= -->
+          <section id="view-overview" class="view-section active">
+            <div class="kpi-grid">
+              <div class="glass-card">
+                <div class="kpi-header">
+                  <span data-i18n="kpiNodes">Total Active Nodes</span>
+                  <div
+                    class="kpi-icon"
+                    style="
+                      background: rgba(56, 189, 248, 0.15);
+                      color: var(--accent-cyan);
+                    "
+                  >
+                    <i data-lucide="radio"></i>
+                  </div>
+                </div>
+                <div class="kpi-value mono">24 / 24</div>
+                <div class="kpi-trend" style="color: var(--accent-emerald)">
+                  <i data-lucide="check-circle-2" style="width: 15px"></i>
+                  <span data-i18n="kpiNodesSub">100% ESP-WIFI-MESH Uptime</span>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="kpi-header">
+                  <span data-i18n="kpiHealth">Fleet Health Index</span>
+                  <div
+                    class="kpi-icon"
+                    style="
+                      background: rgba(16, 185, 129, 0.15);
+                      color: var(--accent-emerald);
+                    "
+                  >
+                    <i data-lucide="heart-pulse"></i>
+                  </div>
+                </div>
+                <div class="kpi-value mono">94.8%</div>
+                <div class="kpi-trend" style="color: var(--accent-emerald)">
+                  <i data-lucide="trending-up" style="width: 15px"></i>
+                  <span data-i18n="kpiHealthSub"
+                    >Vibration & Acoustic Stability</span
+                  >
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="kpi-header">
+                  <span data-i18n="kpiAlerts">Detected Fault Alerts</span>
+                  <div
+                    class="kpi-icon"
+                    style="
+                      background: rgba(244, 63, 94, 0.15);
+                      color: var(--accent-rose);
+                    "
+                  >
+                    <i data-lucide="alert-triangle"></i>
+                  </div>
+                </div>
+                <div class="kpi-value mono" style="color: var(--accent-rose)">
+                  2
+                </div>
+                <div class="kpi-trend" style="color: var(--accent-gold)">
+                  <i data-lucide="zap" style="width: 15px"></i>
+                  <span data-i18n="kpiAlertsSub"
+                    >Local Inference &lt; 8ms Latency</span
+                  >
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="kpi-header">
+                  <span data-i18n="kpiFl">Federated Learning Round</span>
+                  <div
+                    class="kpi-icon"
+                    style="
+                      background: rgba(168, 85, 247, 0.15);
+                      color: var(--accent-violet);
+                    "
+                  >
+                    <i data-lucide="brain-circuit"></i>
+                  </div>
+                </div>
+                <div class="kpi-value mono">#42</div>
+                <div class="kpi-trend" style="color: var(--accent-cyan)">
+                  <i data-lucide="shield-check" style="width: 15px"></i>
+                  <span data-i18n="kpiFlSub"
+                    >Encrypted 5.4 KB Weights Only</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="charts-grid-single">
+              <div class="glass-card">
+                <div class="card-title-row">
+                  <div class="card-title">
+                    <i
+                      data-lucide="line-chart"
+                      style="color: var(--accent-cyan)"
+                    ></i>
+                    <span data-i18n="chartMseTitle"
+                      >Real-Time Reconstruction Error (Autoencoder MSE)</span
+                    >
+                  </div>
+                  <span class="badge badge-normal" data-i18n="liveStream"
+                    >Live 16kHz Stream</span
+                  >
+                </div>
+                <div class="chart-box">
+                  <canvas id="mseLiveChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card">
+              <div class="card-title-row">
+                <div class="card-title">
+                  <i data-lucide="server" style="color: var(--accent-cyan)"></i>
+                  <span data-i18n="devicesListTitle"
+                    >Connected Sensor Nodes Directory (ESP32-S3)</span
+                  >
+                </div>
+              </div>
+
+              <div class="table-controls">
+                <div class="control-group">
+                  <input
+                    type="text"
+                    id="deviceSearchInput"
+                    class="styled-input"
+                    placeholder="Search machine name or node ID..."
+                    oninput="resetAndRenderDevices()"
+                  />
+                  <select
+                    id="statusFilterSelect"
+                    class="styled-select"
+                    onchange="resetAndRenderDevices()"
+                  >
+                    <option value="all" data-i18n="filterAll">
+                      All Statuses
+                    </option>
+                    <option value="normal" data-i18n="statusNormal">
+                      Healthy (Normal)
+                    </option>
+                    <option value="warning" data-i18n="statusWarning">
+                      Early Drift (Warning)
+                    </option>
+                    <option value="critical" data-i18n="statusCritical">
+                      Fault Detected (Anomaly)
+                    </option>
+                  </select>
+                </div>
+
+                <div class="control-group">
+                  <label
+                    for="pageSizeSelect"
+                    style="
+                      font-size: 0.84rem;
+                      color: var(--text-secondary);
+                      font-weight: 600;
+                    "
+                    data-i18n="showCountLabel"
+                    >Devices per page:</label
+                  >
+                  <select
+                    id="pageSizeSelect"
+                    class="styled-select mono"
+                    onchange="resetAndRenderDevices()"
+                  >
+                    <option value="5" selected>5</option>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="all" data-i18n="allOption">All (24)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="thNodeId">Node ID</th>
+                      <th data-i18n="thMachine">Mechanical Asset</th>
+                      <th data-i18n="thStatus">Status</th>
+                      <th data-i18n="thMse">MSE Score</th>
+                      <th data-i18n="thRssi">Mesh RSSI</th>
+                      <th data-i18n="thPower">Power / Harvesting</th>
+                    </tr>
+                  </thead>
+                  <tbody id="devicesTableBody"></tbody>
+                </table>
+              </div>
+
+              <div class="pagination-bar">
+                <div id="paginationInfo"></div>
+                <div class="page-btns" id="paginationButtons"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= 2. MESH TOPOLOGY VIEW ================= -->
+          <section id="view-mesh" class="view-section">
+            <div class="charts-grid-2">
+              <div class="glass-card">
+                <div class="card-title-row">
+                  <div class="card-title">
+                    <i
+                      data-lucide="git-fork"
+                      style="color: var(--accent-cyan)"
+                    ></i>
+                    <span data-i18n="meshGraphTitle"
+                      >ESP-WIFI-MESH Self-Healing Tree Topology</span
+                    >
+                  </div>
+                  <span class="badge badge-normal" data-i18n="meshClickHint"
+                    >Click any node to inspect</span
+                  >
+                </div>
+                <div class="mesh-stage">
+                  <svg class="mesh-svg" viewBox="0 0 600 340">
+                    <line
+                      x1="300"
+                      y1="50"
+                      x2="170"
+                      y2="150"
+                      class="mesh-link"
+                    />
+                    <line
+                      x1="300"
+                      y1="50"
+                      x2="430"
+                      y2="150"
+                      class="mesh-link"
+                    />
+                    <line
+                      x1="170"
+                      y1="150"
+                      x2="90"
+                      y2="270"
+                      class="mesh-link"
+                    />
+                    <line
+                      x1="170"
+                      y1="150"
+                      x2="240"
+                      y2="270"
+                      class="mesh-link"
+                    />
+                    <line
+                      x1="430"
+                      y1="150"
+                      x2="360"
+                      y2="270"
+                      class="mesh-link"
+                    />
+                    <line
+                      x1="430"
+                      y1="150"
+                      x2="510"
+                      y2="270"
+                      class="mesh-link"
+                      style="stroke: var(--accent-gold)"
+                    />
+
+                    <g
+                      class="mesh-node-g"
+                      onclick="
+                        selectMeshNode(
+                          'ROOT-PI5',
+                          'Raspberry Pi 5 + ESP32 Root',
+                          '0 Hops',
+                          '-32 dBm',
+                          'AC Main Power',
+                        )
+                      "
+                    >
+                      <circle
+                        cx="300"
+                        cy="50"
+                        r="24"
+                        fill="var(--accent-violet)"
+                      />
+                      <text
+                        x="300"
+                        y="55"
+                        text-anchor="middle"
+                        fill="#fff"
+                        font-size="11"
+                        font-weight="bold"
+                      >
+                        ROOT
+                      </text>
+                    </g>
+
+                    <g
+                      class="mesh-node-g"
+                      onclick="
+                        selectMeshNode(
+                          'NODE-01',
+                          'Main Centrifugal Pump #1',
+                          '1 Hop (Relay)',
+                          '-54 dBm',
+                          'LiPo 92%',
+                        )
+                      "
+                    >
+                      <circle
+                        cx="170"
+                        cy="150"
+                        r="20"
+                        fill="var(--accent-cyan)"
+                      />
+                      <text
+                        x="170"
+                        y="154"
+                        text-anchor="middle"
+                        fill="#FFFDF9"
+                        font-size="10"
+                        font-weight="bold"
+                      >
+                        N-01
+                      </text>
+                    </g>
+
+                    <g
+                      class="mesh-node-g"
+                      onclick="
+                        selectMeshNode(
+                          'NODE-02',
+                          'HVAC Industrial Chiller',
+                          '1 Hop (Relay)',
+                          '-58 dBm',
+                          'LiPo 88%',
+                        )
+                      "
+                    >
+                      <circle
+                        cx="430"
+                        cy="150"
+                        r="20"
+                        fill="var(--accent-cyan)"
+                      />
+                      <text
+                        x="430"
+                        y="154"
+                        text-anchor="middle"
+                        fill="#FFFDF9"
+                        font-size="10"
+                        font-weight="bold"
+                      >
+                        N-02
+                      </text>
+                    </g>
+
+                    <g
+                      class="mesh-node-g"
+                      onclick="
+                        selectMeshNode(
+                          'NODE-03',
+                          'Conveyor Gearbox A',
+                          '2 Hops (Leaf)',
+                          '-64 dBm',
+                          'LiPo 81%',
+                        )
+                      "
+                    >
+                      <circle
+                        cx="90"
+                        cy="270"
+                        r="18"
+                        fill="var(--accent-emerald)"
+                      />
+                      <text
+                        x="90"
+                        y="274"
+                        text-anchor="middle"
+                        fill="#fff"
+                        font-size="10"
+                        font-weight="bold"
+                      >
+                        N-03
+                      </text>
+                    </g>
+
+                    <g
+                      class="mesh-node-g"
+                      onclick="
+                        selectMeshNode(
+                          'NODE-04',
+                          'Rotary Air Compressor',
+                          '2 Hops (Leaf)',
+                          '-67 dBm',
+                          'LiPo 79%',
+                        )
+                      "
+                    >
+                      <circle
+                        cx="240"
+                        cy="270"
+                        r="18"
+                        fill="var(--accent-emerald)"
+                      />
+                      <text
+                        x="240"
+                        y="274"
+                        text-anchor="middle"
+                        fill="#fff"
+                        font-size="10"
+                        font-weight="bold"
+                      >
+                        N-04
+                      </text>
+                    </g>
+
+                    <g
+                      class="mesh-node-g"
+                      onclick="
+                        selectMeshNode(
+                          'NODE-05',
+                          'Hydraulic Press Motor',
+                          '2 Hops (Critical)',
+                          '-71 dBm',
+                          'LiPo 74%',
+                        )
+                      "
+                    >
+                      <circle cx="360" cy="270" r="18" fill="#F43F5E" />
+                      <text
+                        x="360"
+                        y="274"
+                        text-anchor="middle"
+                        fill="#fff"
+                        font-size="10"
+                        font-weight="bold"
+                      >
+                        N-05
+                      </text>
+                    </g>
+
+                    <g
+                      class="mesh-node-g"
+                      onclick="
+                        selectMeshNode(
+                          'NODE-EH06',
+                          'Auxiliary Turbine (Piezo Harvester)',
+                          'ESP-NOW Burst',
+                          '-62 dBm',
+                          'Supercap 4.1V (Self-Powered)',
+                        )
+                      "
+                    >
+                      <circle
+                        cx="510"
+                        cy="270"
+                        r="18"
+                        fill="var(--accent-rose)"
+                      />
+                      <text
+                        x="510"
+                        y="274"
+                        text-anchor="middle"
+                        fill="#050811"
+                        font-size="9"
+                        font-weight="bold"
+                      >
+                        EH-06
+                      </text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div
+                class="glass-card"
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  justify-content: space-between;
+                "
+              >
+                <div>
+                  <div class="card-title-row">
+                    <div class="card-title">
+                      <i
+                        data-lucide="info"
+                        style="color: var(--accent-violet)"
+                      ></i>
+                      <span data-i18n="meshInspectorTitle"
+                        >Selected Node Specifications</span
+                      >
+                    </div>
+                  </div>
+                  <div
+                    id="meshNodeDetails"
+                    style="
+                      display: flex;
+                      flex-direction: column;
+                      gap: 0.85rem;
+                      margin-top: 0.5rem;
+                    "
+                  >
+                    <div class="glass-card" style="padding: 0.9rem">
+                      <div
+                        style="color: var(--text-secondary); font-size: 0.78rem"
+                      >
+                        Node ID
+                      </div>
+                      <div
+                        class="mono"
+                        style="
+                          font-size: 1.1rem;
+                          font-weight: 700;
+                          color: var(--accent-cyan);
+                        "
+                        id="inspId"
+                      >
+                        NODE-EH06
+                      </div>
+                    </div>
+                    <div class="glass-card" style="padding: 0.9rem">
+                      <div
+                        style="color: var(--text-secondary); font-size: 0.78rem"
+                        data-i18n="thMachine"
+                      >
+                        Mechanical Asset
+                      </div>
+                      <div style="font-weight: 700" id="inspMachine">
+                        Auxiliary Turbine (Piezo Harvester)
+                      </div>
+                    </div>
+                    <div
+                      style="
+                        display: grid;
+                        grid-template-columns: 1fr 1fr;
+                        gap: 0.75rem;
+                      "
+                    >
+                      <div class="glass-card" style="padding: 0.85rem">
+                        <div
+                          style="
+                            color: var(--text-secondary);
+                            font-size: 0.75rem;
+                          "
+                        >
+                          Topology Depth
+                        </div>
+                        <div
+                          class="mono"
+                          style="font-weight: 700"
+                          id="inspHops"
+                        >
+                          ESP-NOW Burst
+                        </div>
+                      </div>
+                      <div class="glass-card" style="padding: 0.85rem">
+                        <div
+                          style="
+                            color: var(--text-secondary);
+                            font-size: 0.75rem;
+                          "
+                        >
+                          RSSI Signal
+                        </div>
+                        <div
+                          class="mono"
+                          style="font-weight: 700; color: var(--accent-emerald)"
+                          id="inspRssi"
+                        >
+                          -62 dBm
+                        </div>
+                      </div>
+                    </div>
+                    <div class="glass-card" style="padding: 0.85rem">
+                      <div
+                        style="color: var(--text-secondary); font-size: 0.75rem"
+                        data-i18n="thPower"
+                      >
+                        Power / Harvesting
+                      </div>
+                      <div
+                        class="mono"
+                        style="font-weight: 700; color: var(--accent-gold)"
+                        id="inspPower"
+                      >
+                        Supercap 4.1V (Self-Powered)
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= 3. TELEMETRY & TINYML VIEW ================= -->
+          <section id="view-telemetry" class="view-section">
+            <div class="charts-grid-equal">
+              <div class="glass-card">
+                <div class="card-title-row">
+                  <div class="card-title">
+                    <i
+                      data-lucide="audio-waveform"
+                      style="color: var(--accent-cyan)"
+                    ></i>
+                    <span data-i18n="mfccTitle"
+                      >Acoustic Signature (13 Audio MFCC Coefficients)</span
+                    >
+                  </div>
+                  <span class="mono" style="font-size: 0.78rem"
+                    >ICS-43434 I2S</span
+                  >
+                </div>
+                <div class="chart-box">
+                  <canvas id="mfccChart"></canvas>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-title-row">
+                  <div class="card-title">
+                    <i
+                      data-lucide="cpu"
+                      style="color: var(--accent-emerald)"
+                    ></i>
+                    <span data-i18n="mcuMemoryTitle"
+                      >On-Chip Memory Budget (ESP32-S3 512KB SRAM)</span
+                    >
+                  </div>
+                  <span class="badge badge-normal">1,352 Params (5.4 KB)</span>
+                </div>
+                <div class="chart-box">
+                  <canvas id="memoryChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= 4. FEDERATED LEARNING VIEW ================= -->
+          <section id="view-federated" class="view-section">
+            <div class="charts-grid-equal">
+              <div class="glass-card">
+                <div class="card-title-row">
+                  <div class="card-title">
+                    <i
+                      data-lucide="trending-down"
+                      style="color: var(--accent-violet)"
+                    ></i>
+                    <span data-i18n="flLossTitle"
+                      >Federated Convergence Curve (FedProx vs FedAvg)</span
+                    >
+                  </div>
+                  <span class="badge badge-normal"
+                    >Non-IID Regularized (μ=0.05)</span
+                  >
+                </div>
+                <div class="chart-box">
+                  <canvas id="flLossChart"></canvas>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-title-row">
+                  <div class="card-title">
+                    <i
+                      data-lucide="package-check"
+                      style="color: var(--accent-cyan)"
+                    ></i>
+                    <span data-i18n="flPacketsTitle"
+                      >Mesh Weight Fragmentation (5.4 KB -> 6 Fragments)</span
+                    >
+                  </div>
+                </div>
+                <div
+                  style="
+                    display: flex;
+                    flex-direction: column;
+                    gap: 0.8rem;
+                    margin-top: 0.5rem;
+                  "
+                >
+                  <div
+                    class="glass-card"
+                    style="
+                      padding: 0.9rem;
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <div>
+                      <div style="font-weight: 700">
+                        AIfES On-Device Backpropagation
+                      </div>
+                      <div
+                        style="font-size: 0.8rem; color: var(--text-secondary)"
+                      >
+                        Dense(32 → 16 → 8 → 16 → 32) Float32
+                      </div>
+                    </div>
+                    <span class="badge badge-normal">Active</span>
+                  </div>
+                  <div
+                    class="glass-card"
+                    style="
+                      padding: 0.9rem;
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <div>
+                      <div style="font-weight: 700">
+                        Mesh Fragmentation Protocol
+                      </div>
+                      <div
+                        style="font-size: 0.8rem; color: var(--text-secondary)"
+                      >
+                        6 Packets × 1,016 Bytes + CRC16 Integrity
+                      </div>
+                    </div>
+                    <span
+                      class="mono"
+                      style="color: var(--accent-cyan); font-weight: 700"
+                      >0% Loss</span
+                    >
+                  </div>
+                  <div
+                    class="glass-card"
+                    style="
+                      padding: 0.9rem;
+                      display: flex;
+                      justify-content: space-between;
+                      align-items: center;
+                    "
+                  >
+                    <div>
+                      <div style="font-weight: 700" data-i18n="privacyTitle">
+                        100% Raw Data Sovereignty
+                      </div>
+                      <div
+                        style="font-size: 0.8rem; color: var(--text-secondary)"
+                        data-i18n="privacySub"
+                      >
+                        Zero raw vibration or audio recordings leave the factory
+                        floor
+                      </div>
+                    </div>
+                    <span class="badge badge-normal">100% Local</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ================= 5. ACADEMIC BENCHMARK VIEW ================= -->
+          <section id="view-benchmark" class="view-section">
+            <div class="benchmark-hero">
+              <h2
+                style="
+                  font-size: 1.2rem;
+                  font-weight: 800;
+                  margin-bottom: 0.4rem;
+                "
+                data-i18n="benchHeroTitle"
+              >
+                Engineering & Economic Benchmark vs. Commercial Incumbents
+              </h2>
+              <p
+                style="color: var(--text-secondary); font-size: 0.9rem"
+                data-i18n="benchHeroDesc"
+              >
+                Our ESP32-S3 TinyML + FedProx architecture slashes per-node
+                hardware cost by >95% while delivering sub-8ms edge latency
+                without industrial cabling.
+              </p>
+            </div>
+
+            <div class="charts-grid-equal">
+              <div class="glass-card">
+                <div class="card-title-row">
+                  <div class="card-title">
+                    <i
+                      data-lucide="dollar-sign"
+                      style="color: var(--accent-emerald)"
+                    ></i>
+                    <span data-i18n="benchCostTitle"
+                      >Hardware Cost per Monitored Node (USD)</span
+                    >
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="benchCostChart"></canvas>
+                </div>
+              </div>
+
+              <div class="glass-card">
+                <div class="card-title-row">
+                  <div class="card-title">
+                    <i
+                      data-lucide="timer"
+                      style="color: var(--accent-gold)"
+                    ></i>
+                    <span data-i18n="benchLatencyTitle"
+                      >Anomaly Detection Latency (ms)</span
+                    >
+                  </div>
+                </div>
+                <div class="chart-box">
+                  <canvas id="benchLatencyChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      let splashTimeout;
+
+      function dismissSplash() {
+        clearTimeout(splashTimeout);
+        document.getElementById("splashScreen").classList.add("hidden");
+      }
+
+      function replaySplash() {
+        const splash = document.getElementById("splashScreen");
+        splash.classList.remove("hidden");
+        splash
+          .querySelectorAll(".splash-copy, .splash-visual")
+          .forEach((part) => {
+            part.style.animation = "none";
+            void part.offsetWidth;
+            part.style.animation = "";
+          });
+        splashTimeout = setTimeout(dismissSplash, 5600);
+      }
+
+      const i18n = {
+        en: {
+          brandSub: "TinyML & FedProx IIoT Platform",
+          navOverview: "Fleet Overview",
+          navMesh: "Mesh Topology Map",
+          navTelemetry: "DSP & TinyML Telemetry",
+          navFederated: "Federated Learning (FedProx)",
+          navBenchmark: "Academic Benchmarks",
+          gatewayTitle: "Raspberry Pi 5 Gateway Online",
+          introBtn: "Intro",
+          introLiveStatus: "SYSTEM ONLINE",
+          introKicker: "INDUSTRIAL INTELLIGENCE / LIVE",
+          introHeadlineTop: "Predict the",
+          introHeadlineAccent: "unexpected.",
+          introDescription:
+            "Smart sensors watch pumps, chillers and production lines—catching faults before downtime begins.",
+          introFeatureEdge: "Edge AI",
+          introFeatureFed: "Federated learning",
+          introFeatureMesh: "Live machine mesh",
+          introCta: "Enter the control room",
+          introFootnote: "24 machines connected • AI inference under 8ms",
+          introAssetPump: "Centrifugal pump",
+          introAssetGearbox: "Gearbox",
+          introAssetChiller: "HVAC chiller",
+          introAssetConveyor: "Conveyor drive",
+          introReadingMse: "MSE",
+          introReadingRssi: "RSSI",
+          introReadingChannels: "CHANNELS",
+          introReadingActive: "03 ACTIVE",
+          introReadingStatus: "STATUS",
+          introReadingRunning: "RUNNING",
+          introFooter: "EDGE AI / FEDPROX / INDUSTRIAL IOT",
+          introSkip: "Skip intro",
+          themes: "Themes",
+          themeNavy: "Midnight Navy",
+          themeBurgundy: "Burgundy & Olive",
+          themeNavyOrange: "Navy & Orange",
+          themeGoldRed: "Gold & Ruby",
+          themeGraphiteTeal: "Graphite & Aqua",
+          darkMode: "Dark",
+          lightMode: "Light",
+          themeOptions: "Theme and appearance options",
+          themeModes: "Display mode",
+          themePalettes: "Color palettes",
+          kpiNodes: "Total Active Nodes",
+          kpiNodesSub: "100% ESP-WIFI-MESH Uptime",
+          kpiHealth: "Fleet Health Index",
+          kpiHealthSub: "Vibration & Acoustic Stability",
+          kpiAlerts: "Detected Fault Alerts",
+          kpiAlertsSub: "Local Inference < 8ms Latency",
+          kpiFl: "Federated Learning Round",
+          kpiFlSub: "Encrypted 5.4 KB Weights Only",
+          chartMseTitle: "Real-Time Reconstruction Error (Autoencoder MSE)",
+          liveStream: "Live 16kHz Stream",
+          devicesListTitle: "Connected Sensor Nodes Directory (ESP32-S3)",
+          filterAll: "All Statuses",
+          statusNormal: "Healthy (Normal)",
+          statusWarning: "Early Drift (Warning)",
+          statusCritical: "Fault Detected (Anomaly)",
+          showCountLabel: "Devices per page:",
+          allOption: "All (24)",
+          thNodeId: "Node ID",
+          thMachine: "Mechanical Asset",
+          thStatus: "Status",
+          thMse: "MSE Score",
+          thRssi: "Mesh RSSI",
+          thPower: "Power / Harvesting",
+          meshGraphTitle: "ESP-WIFI-MESH Self-Healing Tree Topology",
+          meshClickHint: "Click any node to inspect",
+          meshInspectorTitle: "Selected Node Specifications",
+          mfccTitle: "Acoustic Signature (13 Audio MFCC Coefficients)",
+          mcuMemoryTitle: "On-Chip Memory Budget (ESP32-S3 512KB SRAM)",
+          flLossTitle: "Federated Convergence Curve (FedProx vs FedAvg)",
+          flPacketsTitle: "Mesh Weight Fragmentation (5.4 KB -> 6 Fragments)",
+          privacyTitle: "100% Raw Data Sovereignty",
+          privacySub:
+            "Zero raw vibration or audio recordings leave the factory floor",
+          benchHeroTitle:
+            "Engineering & Economic Benchmark vs. Commercial Incumbents",
+          benchHeroDesc:
+            "Our ESP32-S3 TinyML + FedProx architecture slashes per-node hardware cost by >95% while delivering sub-8ms edge latency without industrial cabling.",
+          benchCostTitle: "Hardware Cost per Monitored Node (USD)",
+          benchLatencyTitle: "Anomaly Detection Latency (ms)",
+          searchPlaceholder: "Search machine name or node ID...",
+          showingText: (start, end, total) =>
+            `Showing ${start} to ${end} of ${total} devices`,
+        },
+        ar: {
+          brandSub: "صيانة تنبؤية بالذكاء الاصطناعي المدمج",
+          navOverview: "نظرة عامة والأسطول",
+          navMesh: "خريطة شبكة الـ Mesh",
+          navTelemetry: "تحليل الإشارات و TinyML",
+          navFederated: "التعلم التجميعي (FedProx)",
+          navBenchmark: "المقارنة الأكاديمية",
+          gatewayTitle: "بوابة Raspberry Pi 5 متصلة",
+          introBtn: "الافتتاحية",
+          introLiveStatus: "النظام يعمل",
+          introKicker: "ذكاء صناعي للمصانع / مباشر",
+          introHeadlineTop: "توقّع",
+          introHeadlineAccent: "العطل قبل وقوعه.",
+          introDescription:
+            "حساسات ذكية تراقب المضخات ووحدات التكييف وخطوط الإنتاج، وتكشف الأعطال قبل التوقف.",
+          introFeatureEdge: "ذكاء على الحافة",
+          introFeatureFed: "تعلم اتحادي",
+          introFeatureMesh: "شبكة معدات مباشرة",
+          introCta: "ادخل غرفة التحكم",
+          introFootnote: "24 ماكينة متصلة • تحليل ذكي أقل من 8ms",
+          introAssetPump: "مضخة طرد مركزي",
+          introAssetGearbox: "جيربوكس",
+          introAssetChiller: "وحدة تكييف",
+          introAssetConveyor: "محرك سير ناقل",
+          introReadingMse: "MSE",
+          introReadingRssi: "RSSI",
+          introReadingChannels: "حساسات",
+          introReadingActive: "03 فعالة",
+          introReadingStatus: "الحالة",
+          introReadingRunning: "يعمل",
+          introFooter: "ذكاء طرفي / FedProx / إنترنت الأشياء الصناعي",
+          introSkip: "تخطي الافتتاحية",
+          themes: "الثيمات",
+          themeNavy: "كحلي ليلي",
+          themeBurgundy: "نبيتي وزيتي",
+          themeNavyOrange: "كحلي وبرتقالي",
+          themeGoldRed: "ذهبي وأحمر ياقوتي",
+          themeGraphiteTeal: "جرافيت وأكوا",
+          darkMode: "داكن",
+          lightMode: "فاتح",
+          themeOptions: "إعدادات الثيم والمظهر",
+          themeModes: "وضع العرض",
+          themePalettes: "لوحات الألوان",
+          kpiNodes: "إجمالي العقد النشطة",
+          kpiNodesSub: "100% اتصال ESP-WIFI-MESH",
+          kpiHealth: "مؤشر سلامة الماكينات",
+          kpiHealthSub: "استقرار الاهتزاز والصوت",
+          kpiAlerts: "تنبيهات الأعطال المكتشفة",
+          kpiAlertsSub: "زمن الاستجابة < 8ms محلياً",
+          kpiFl: "جولة التعلم التجميعي (FL)",
+          kpiFlSub: "أوزان مشفرة 5.4 KB فقط",
+          chartMseTitle: "مؤشر خطأ إعادة البناء الحي (Autoencoder MSE)",
+          liveStream: "بث مباشر 16kHz",
+          devicesListTitle:
+            "قائمة الأجهزة وعقد الاستشعار المتصلة (ESP32-S3 Nodes)",
+          filterAll: "كل الحالات",
+          statusNormal: "سليم (Normal)",
+          statusWarning: "تحذير مبكر (Drift)",
+          statusCritical: "عطل محتمل (Anomaly)",
+          showCountLabel: "عدد الأجهزة المعروضة:",
+          allOption: "الكل (24)",
+          thNodeId: "كود العقدة",
+          thMachine: "الماكينة الميكانيكية",
+          thStatus: "الحالة",
+          thMse: "معامل الخطأ (MSE)",
+          thRssi: "إشارة Mesh",
+          thPower: "الطاقة / الحصاد",
+          meshGraphTitle: "البنية الشجرية لشبكة ESP-WIFI-MESH (Self-Healing)",
+          meshClickHint: "اضغط على أي عقدة للتفاصيل",
+          meshInspectorTitle: "مواصفات العقدة المختارة",
+          mfccTitle: "البصمة الصوتية (13 Audio MFCC Coefficients)",
+          mcuMemoryTitle: "استهلاك ذاكرة الشريحة (ESP32-S3 512KB SRAM)",
+          flLossTitle: "منحنى تقارب التدريب التجميعي (FedProx vs FedAvg)",
+          flPacketsTitle:
+            "تجزئة حزم الأوزان عبر الشبكة (5.4 KB -> 6 Fragments)",
+          privacyTitle: "خصوصية البيانات الخام (Raw Data Sovereignty)",
+          privacySub: "لا يتم إرسال أي تسجيلات صوتية أو اهتزازات للسحابة",
+          benchHeroTitle:
+            "المقارنة الهندسية والاقتصادية مع الحلول الصناعية العالمية",
+          benchHeroDesc:
+            "يتفوق نظامنا القائم على شرائح ESP32-S3 والتعلم التجميعي (FedProx) بتقليل التكلفة بأكثر من 95% مع زمن استجابة لحظي أقل من 8 مللي ثانية وبدون الحاجة لكابلات شبكة.",
+          benchCostTitle: "مقارنة التكلفة لكل نقطة مراقبة (USD)",
+          benchLatencyTitle:
+            "زمن اكتشاف العطل (Anomaly Detection Latency - ms)",
+          searchPlaceholder: "بحث باسم الماكينة أو الكود...",
+          showingText: (start, end, total) =>
+            `عرض ${start} إلى ${end} من أصل ${total} جهاز`,
+        },
+      };
+
+      let currentLang = "en";
+      let currentTheme = "navy";
+      let currentMode = "dark";
+      let currentView = "overview";
+      let currentPage = 1;
+
+      const machineNames = [
+        [
+          "NODE-01",
+          "Centrifugal Pump #1",
+          "مضخة طرد مركزي #1",
+          "normal",
+          "0.014",
+          "-52 dBm",
+          "LiPo 94%",
+        ],
+        [
+          "NODE-02",
+          "HVAC Chiller Unit",
+          "وحدة تبريد صناعية HVAC",
+          "normal",
+          "0.018",
+          "-56 dBm",
+          "LiPo 89%",
+        ],
+        [
+          "NODE-03",
+          "Conveyor Gearbox A",
+          "صندوق تروس السير الناقل A",
+          "warning",
+          "0.049",
+          "-61 dBm",
+          "LiPo 82%",
+        ],
+        [
+          "NODE-04",
+          "Rotary Air Compressor",
+          "ضاغط هواء دوار #1",
+          "normal",
+          "0.012",
+          "-59 dBm",
+          "LiPo 91%",
+        ],
+        [
+          "NODE-05",
+          "Hydraulic Press Motor",
+          "محرك المكبس الهيدروليكي",
+          "critical",
+          "0.092",
+          "-68 dBm",
+          "LiPo 76%",
+        ],
+        [
+          "NODE-EH06",
+          "Auxiliary Turbine (Piezo)",
+          "توربينة مساعدة (حصاد طاقة)",
+          "normal",
+          "0.016",
+          "-62 dBm",
+          "Supercap 4.1V",
+        ],
+        [
+          "NODE-07",
+          "Exhaust Blower Fan #2",
+          "مروحة طرد عادم #2",
+          "normal",
+          "0.015",
+          "-55 dBm",
+          "DC 5V",
+        ],
+        [
+          "NODE-08",
+          "CNC Spindle Bearing",
+          "محمل عمود دوران CNC",
+          "critical",
+          "0.087",
+          "-70 dBm",
+          "LiPo 71%",
+        ],
+        [
+          "NODE-09",
+          "Cooling Tower Fan #1",
+          "مروحة برج التبريد #1",
+          "normal",
+          "0.019",
+          "-63 dBm",
+          "LiPo 85%",
+        ],
+        [
+          "NODE-10",
+          "Boiler Feed Pump",
+          "مضخة تغذية الغلاية",
+          "warning",
+          "0.044",
+          "-65 dBm",
+          "DC 5V",
+        ],
+        [
+          "NODE-11",
+          "Extruder Drive Motor",
+          "محرك خط البثق الرئيسي",
+          "normal",
+          "0.011",
+          "-51 dBm",
+          "DC 5V",
+        ],
+        [
+          "NODE-12",
+          "Packaging Line Servo",
+          "محرك سيرفو خط التعبئة",
+          "normal",
+          "0.013",
+          "-58 dBm",
+          "LiPo 90%",
+        ],
+        [
+          "NODE-13",
+          "Vacuum Pump Station",
+          "محطة مضخة التفريغ",
+          "normal",
+          "0.017",
+          "-60 dBm",
+          "LiPo 87%",
+        ],
+        [
+          "NODE-14",
+          "Crusher Primary Shaft",
+          "عمود الكسارة الرئيسي",
+          "warning",
+          "0.051",
+          "-72 dBm",
+          "LiPo 68%",
+        ],
+        [
+          "NODE-15",
+          "Assembly Robot Joint 3",
+          "مفصل روبوت التجميع #3",
+          "normal",
+          "0.014",
+          "-54 dBm",
+          "DC 5V",
+        ],
+        [
+          "NODE-16",
+          "Submersible Sump Pump",
+          "مضخة غاطسة للصرف",
+          "normal",
+          "0.020",
+          "-66 dBm",
+          "LiPo 80%",
+        ],
+        [
+          "NODE-17",
+          "Industrial Mixer Tank B",
+          "خلاط صناعي خزان B",
+          "normal",
+          "0.015",
+          "-57 dBm",
+          "LiPo 93%",
+        ],
+        [
+          "NODE-18",
+          "Air Handling Unit #4",
+          "وحدة مناولة الهواء #4",
+          "normal",
+          "0.012",
+          "-53 dBm",
+          "DC 5V",
+        ],
+        [
+          "NODE-19",
+          "Stamping Press Flywheel",
+          "حدافة مكبس التشكيل",
+          "normal",
+          "0.021",
+          "-64 dBm",
+          "LiPo 84%",
+        ],
+        [
+          "NODE-20",
+          "Conveyor Belt Motor B",
+          "محرك السير الناقل B",
+          "normal",
+          "0.016",
+          "-59 dBm",
+          "LiPo 88%",
+        ],
+        [
+          "NODE-21",
+          "Chilled Water Pump #3",
+          "مضخة المياه المبردة #3",
+          "normal",
+          "0.013",
+          "-55 dBm",
+          "DC 5V",
+        ],
+        [
+          "NODE-22",
+          "Kiln Rotary Drive",
+          "محرك الفرن الدوار",
+          "warning",
+          "0.046",
+          "-69 dBm",
+          "LiPo 73%",
+        ],
+        [
+          "NODE-23",
+          "Generator Alternator",
+          "مولد الطاقة الاحتياطي",
+          "normal",
+          "0.011",
+          "-50 dBm",
+          "DC 5V",
+        ],
+        [
+          "NODE-24",
+          "Filtration Blower Unit",
+          "وحدة نفخ الفلاتر",
+          "normal",
+          "0.015",
+          "-61 dBm",
+          "LiPo 86%",
+        ],
+      ];
+
+      function resetAndRenderDevices() {
+        currentPage = 1;
+        renderDevicesTable();
+      }
+
+      function renderDevicesTable() {
+        const searchVal = document
+          .getElementById("deviceSearchInput")
+          .value.toLowerCase();
+        const statusFilter =
+          document.getElementById("statusFilterSelect").value;
+        const pageSizeVal = document.getElementById("pageSizeSelect").value;
+
+        const filtered = machineNames.filter((item) => {
+          const matchesText =
+            item[0].toLowerCase().includes(searchVal) ||
+            item[1].toLowerCase().includes(searchVal) ||
+            item[2].toLowerCase().includes(searchVal);
+          const matchesStatus =
+            statusFilter === "all" || item[3] === statusFilter;
+          return matchesText && matchesStatus;
+        });
+
+        const totalItems = filtered.length;
+        const pageSize =
+          pageSizeVal === "all" ? totalItems || 1 : parseInt(pageSizeVal, 10);
+        const totalPages = Math.ceil(totalItems / pageSize) || 1;
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * pageSize;
+        const endIdx = Math.min(startIdx + pageSize, totalItems);
+        const pageSlice = filtered.slice(startIdx, endIdx);
+
+        const tbody = document.getElementById("devicesTableBody");
+        tbody.innerHTML = "";
+
+        pageSlice.forEach((dev) => {
+          const machineLabel = currentLang === "ar" ? dev[2] : dev[1];
+          let badgeClass = "badge-normal";
+          let statusText = i18n[currentLang].statusNormal;
+          if (dev[3] === "warning") {
+            badgeClass = "badge-warning";
+            statusText = i18n[currentLang].statusWarning;
+          } else if (dev[3] === "critical") {
+            badgeClass = "badge-critical";
+            statusText = i18n[currentLang].statusCritical;
+          }
+
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+          <td class="mono" style="font-weight:700; color:var(--accent-cyan);">${dev[0]}</td>
+          <td style="font-weight:600;">${machineLabel}</td>
+          <td><span class="badge ${badgeClass}">${statusText}</span></td>
+          <td class="mono" style="font-weight:700;">${dev[4]}</td>
+          <td class="mono">${dev[5]}</td>
+          <td class="mono">${dev[6]}</td>
+        `;
+          tbody.appendChild(tr);
+        });
+
+        const infoEl = document.getElementById("paginationInfo");
+        infoEl.textContent =
+          totalItems === 0
+            ? currentLang === "ar"
+              ? "لا توجد أجهزة مطابقة"
+              : "No matching devices"
+            : i18n[currentLang].showingText(startIdx + 1, endIdx, totalItems);
+
+        const btnsEl = document.getElementById("paginationButtons");
+        btnsEl.innerHTML = "";
+        if (pageSizeVal !== "all" && totalPages > 1) {
+          for (let p = 1; p <= totalPages; p++) {
+            const btn = document.createElement("button");
+            btn.className = `page-btn ${p === currentPage ? "active-page" : ""}`;
+            btn.textContent = p;
+            btn.onclick = () => {
+              currentPage = p;
+              renderDevicesTable();
+            };
+            btnsEl.appendChild(btn);
+          }
+        }
+      }
+
+      function switchView(viewId, btnEl) {
+        currentView = viewId;
+        document
+          .querySelectorAll(".view-section")
+          .forEach((sec) => sec.classList.remove("active"));
+        document.getElementById(`view-${viewId}`).classList.add("active");
+
+        document
+          .querySelectorAll(".nav-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btnEl.classList.add("active");
+
+        const navKeyMap = {
+          overview: "navOverview",
+          mesh: "navMesh",
+          telemetry: "navTelemetry",
+          federated: "navFederated",
+          benchmark: "navBenchmark",
+        };
+        const headerEl = document.getElementById("headerTitle");
+        headerEl.setAttribute("data-i18n", navKeyMap[viewId]);
+        headerEl.textContent = i18n[currentLang][navKeyMap[viewId]];
+
+        toggleSidebar(false);
+      }
+
+      function toggleSidebar(open) {
+        const sb = document.getElementById("sidebar");
+        const bd = document.getElementById("sidebarBackdrop");
+        if (open) {
+          sb.classList.add("open");
+          bd.classList.add("show");
+        } else {
+          sb.classList.remove("open");
+          bd.classList.remove("show");
+        }
+      }
+
+      function selectMeshNode(id, machine, hops, rssi, power) {
+        document.getElementById("inspId").textContent = id;
+        document.getElementById("inspMachine").textContent = machine;
+        document.getElementById("inspHops").textContent = hops;
+        document.getElementById("inspRssi").textContent = rssi;
+        document.getElementById("inspPower").textContent = power;
+      }
+
+      function toggleLanguage() {
+        currentLang = currentLang === "en" ? "ar" : "en";
+        const htmlEl = document.documentElement;
+        htmlEl.setAttribute("lang", currentLang);
+        htmlEl.setAttribute("dir", currentLang === "ar" ? "rtl" : "ltr");
+
+        document.getElementById("langLabel").textContent =
+          currentLang === "en" ? "العربية" : "English";
+        document.getElementById("deviceSearchInput").placeholder =
+          i18n[currentLang].searchPlaceholder;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (i18n[currentLang][key]) {
+            el.textContent = i18n[currentLang][key];
+          }
+        });
+
+        updateThemePickerLabels();
+
+        renderDevicesTable();
+      }
+
+      function updateThemePickerLabels() {
+        document
+          .getElementById("themeMenu")
+          .setAttribute("aria-label", i18n[currentLang].themeOptions);
+        document
+          .getElementById("themeMenuButton")
+          .setAttribute("aria-label", i18n[currentLang].themeOptions);
+        document
+          .getElementById("themeMenuButton")
+          .setAttribute("title", i18n[currentLang].themeOptions);
+        document
+          .getElementById("themeModeSwitch")
+          .setAttribute("aria-label", i18n[currentLang].themeModes);
+        document
+          .querySelector(".theme-options-list")
+          .setAttribute("aria-label", i18n[currentLang].themePalettes);
+      }
+
+      function syncThemePicker() {
+        document.querySelectorAll("[data-theme-option]").forEach((option) => {
+          option.setAttribute(
+            "aria-pressed",
+            String(option.getAttribute("data-theme-option") === currentTheme),
+          );
+        });
+        document.querySelectorAll("[data-mode-option]").forEach((option) => {
+          option.setAttribute(
+            "aria-pressed",
+            String(option.getAttribute("data-mode-option") === currentMode),
+          );
+        });
+      }
+
+      function toggleThemeMenu() {
+        const menu = document.getElementById("themeMenu");
+        const button = document.getElementById("themeMenuButton");
+        const isOpen = menu.classList.toggle("open");
+        button.setAttribute("aria-expanded", String(isOpen));
+      }
+
+      function closeThemeMenu(returnFocus) {
+        const menu = document.getElementById("themeMenu");
+        const button = document.getElementById("themeMenuButton");
+        const wasOpen = menu.classList.contains("open");
+        menu.classList.remove("open");
+        button.setAttribute("aria-expanded", "false");
+        if (returnFocus && wasOpen) button.focus();
+      }
+
+      function setTheme(themeName) {
+        if (
+          ![
+            "navy",
+            "navy-orange",
+            "gold-red",
+            "burgundy",
+            "graphite-teal",
+          ].includes(themeName)
+        ) {
+          console.error(`Unknown theme: ${themeName}`);
+          return;
+        }
+
+        currentTheme = themeName;
+        document.documentElement.setAttribute("data-theme", currentTheme);
+        syncThemePicker();
+        closeThemeMenu(true);
+        updateChartsTheme();
+      }
+
+      function setThemeMode(modeName) {
+        if (!["dark", "light"].includes(modeName)) {
+          console.error(`Unknown theme mode: ${modeName}`);
+          return;
+        }
+
+        currentMode = modeName;
+        document.documentElement.setAttribute("data-mode", currentMode);
+        syncThemePicker();
+        updateChartsTheme();
+      }
+
+      let charts = {};
+
+      function getChartColors() {
+        const styles = getComputedStyle(document.documentElement);
+        const color = (name) => styles.getPropertyValue(name).trim();
+        return {
+          grid: color("--chart-grid"),
+          text: color("--chart-text"),
+          primary: color("--chart-primary"),
+          primaryFill: color("--chart-primary-fill"),
+          secondary: color("--chart-secondary"),
+          secondaryFill: color("--chart-secondary-fill"),
+          tertiaryFill: color("--chart-tertiary-fill"),
+          danger: color("--chart-danger"),
+          muted: color("--chart-muted"),
+        };
+      }
+
+      function initCharts() {
+        const c = getChartColors();
+
+        const mseCtx = document.getElementById("mseLiveChart").getContext("2d");
+        charts.mse = new Chart(mseCtx, {
+          type: "line",
+          data: {
+            labels: ["10s", "8s", "6s", "4s", "2s", "Now"],
+            datasets: [
+              {
+                label: "MSE Score",
+                data: [0.014, 0.016, 0.015, 0.022, 0.018, 0.015],
+                borderColor: c.primary,
+                backgroundColor: c.primaryFill,
+                fill: true,
+                tension: 0.4,
+              },
+              {
+                label: "Threshold (μ + 3σ)",
+                data: [0.055, 0.055, 0.055, 0.055, 0.055, 0.055],
+                borderColor: c.danger,
+                borderDash: [6, 6],
+                pointRadius: 0,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: c.text } } },
+            scales: {
+              x: { ticks: { color: c.text }, grid: { color: c.grid } },
+              y: {
+                ticks: { color: c.text },
+                grid: { color: c.grid },
+                min: 0,
+                max: 0.08,
+              },
+            },
+          },
+        });
+
+        const mfccCtx = document.getElementById("mfccChart").getContext("2d");
+        charts.mfcc = new Chart(mfccCtx, {
+          type: "radar",
+          data: {
+            labels: [
+              "C1",
+              "C2",
+              "C3",
+              "C4",
+              "C5",
+              "C6",
+              "C7",
+              "C8",
+              "C9",
+              "C10",
+              "C11",
+              "C12",
+              "C13",
+            ],
+            datasets: [
+              {
+                label: "Normal Baseline",
+                data: [85, 72, 65, 58, 62, 50, 48, 45, 40, 38, 35, 33, 30],
+                borderColor: c.secondary,
+                backgroundColor: c.secondaryFill,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: c.text } } },
+            scales: {
+              r: {
+                angleLines: { color: c.grid },
+                grid: { color: c.grid },
+                pointLabels: { color: c.text },
+                ticks: { display: false },
+              },
+            },
+          },
+        });
+
+        const memCtx = document.getElementById("memoryChart").getContext("2d");
+        charts.mem = new Chart(memCtx, {
+          type: "doughnut",
+          data: {
+            labels: [
+              "Weights & Gradients (10.8 KB)",
+              "FFT/DSP Buffers (32 KB)",
+              "Free SRAM (469 KB)",
+            ],
+            datasets: [
+              {
+                data: [10.8, 32, 469.2],
+                backgroundColor: [c.primary, c.secondary, c.tertiaryFill],
+                borderWidth: 0,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { position: "bottom", labels: { color: c.text } },
+            },
+          },
+        });
+
+        const flCtx = document.getElementById("flLossChart").getContext("2d");
+        charts.fl = new Chart(flCtx, {
+          type: "line",
+          data: {
+            labels: ["R1", "R10", "R20", "R30", "R42"],
+            datasets: [
+              {
+                label: "FedProx (Our System)",
+                data: [0.18, 0.09, 0.042, 0.021, 0.013],
+                borderColor: c.secondary,
+                tension: 0.35,
+              },
+              {
+                label: "Standard FedAvg (Non-IID Drift)",
+                data: [0.18, 0.12, 0.088, 0.079, 0.084],
+                borderColor: c.danger,
+                borderDash: [5, 5],
+                tension: 0.35,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { labels: { color: c.text } } },
+            scales: {
+              x: { ticks: { color: c.text }, grid: { color: c.grid } },
+              y: { ticks: { color: c.text }, grid: { color: c.grid } },
+            },
+          },
+        });
+
+        const costCtx = document
+          .getElementById("benchCostChart")
+          .getContext("2d");
+        charts.cost = new Chart(costCtx, {
+          type: "bar",
+          data: {
+            labels: [
+              "Our TinyML (ESP32-S3)",
+              "Amazon Monitron / Cloud",
+              "Siemens Industrial IPC",
+            ],
+            datasets: [
+              {
+                label: "Cost per Node ($)",
+                data: [28, 650, 1400],
+                backgroundColor: [c.primary, c.secondary, c.muted],
+                borderRadius: 8,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: c.text }, grid: { display: false } },
+              y: { ticks: { color: c.text }, grid: { color: c.grid } },
+            },
+          },
+        });
+
+        const latCtx = document
+          .getElementById("benchLatencyChart")
+          .getContext("2d");
+        charts.lat = new Chart(latCtx, {
+          type: "bar",
+          data: {
+            labels: [
+              "Our TinyML (Edge)",
+              "Cloud Gateway",
+              "Legacy Industrial IPC",
+            ],
+            datasets: [
+              {
+                label: "Latency (ms)",
+                data: [8, 35, 2400],
+                backgroundColor: [c.secondary, c.danger, c.primary],
+                borderRadius: 8,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              x: { ticks: { color: c.text }, grid: { display: false } },
+              y: {
+                type: "logarithmic",
+                ticks: { color: c.text },
+                grid: { color: c.grid },
+              },
+            },
+          },
+        });
+      }
+
+      function updateChartsTheme() {
+        const c = getChartColors();
+        if (charts.mse) {
+          charts.mse.data.datasets[0].borderColor = c.primary;
+          charts.mse.data.datasets[0].backgroundColor = c.primaryFill;
+          charts.mse.data.datasets[1].borderColor = c.danger;
+        }
+        if (charts.mfcc) {
+          charts.mfcc.data.datasets[0].borderColor = c.secondary;
+          charts.mfcc.data.datasets[0].backgroundColor = c.secondaryFill;
+        }
+        if (charts.mem) {
+          charts.mem.data.datasets[0].backgroundColor = [
+            c.primary,
+            c.secondary,
+            c.tertiaryFill,
+          ];
+        }
+        if (charts.fl) {
+          charts.fl.data.datasets[0].borderColor = c.secondary;
+          charts.fl.data.datasets[1].borderColor = c.danger;
+        }
+        if (charts.cost) {
+          charts.cost.data.datasets[0].backgroundColor = [
+            c.primary,
+            c.secondary,
+            c.muted,
+          ];
+        }
+        if (charts.lat) {
+          charts.lat.data.datasets[0].backgroundColor = [
+            c.secondary,
+            c.danger,
+            c.primary,
+          ];
+        }
+
+        Object.values(charts).forEach((ch) => {
+          if (ch.options.plugins?.legend?.labels) {
+            ch.options.plugins.legend.labels.color = c.text;
+          }
+          if (ch.options.scales?.x) {
+            ch.options.scales.x.ticks.color = c.text;
+            if (ch.options.scales.x.grid)
+              ch.options.scales.x.grid.color = c.grid;
+          }
+          if (ch.options.scales?.y) {
+            ch.options.scales.y.ticks.color = c.text;
+            if (ch.options.scales.y.grid)
+              ch.options.scales.y.grid.color = c.grid;
+          }
+          if (ch.options.scales?.r) {
+            ch.options.scales.r.angleLines.color = c.grid;
+            ch.options.scales.r.grid.color = c.grid;
+            ch.options.scales.r.pointLabels.color = c.text;
+          }
+          ch.update();
+        });
+      }
+
+      function initMotionCanvas() {
+        const canvas = document.getElementById("motionCanvas");
+        const context = canvas.getContext("2d");
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        );
+
+        if (!context) {
+          console.error("Canvas 2D context is unavailable for ambient motion.");
+          return;
+        }
+        if (reducedMotion.matches) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const particleCount = Math.min(
+          66,
+          Math.max(32, Math.round(window.innerWidth / 24)),
+        );
+        const particles = [];
+        let width = 0;
+        let height = 0;
+        let frameId = 0;
+        let lastFrameTime = 0;
+
+        function resizeCanvas() {
+          width = window.innerWidth;
+          height = window.innerHeight;
+          canvas.width = Math.round(width * dpr);
+          canvas.height = Math.round(height * dpr);
+          context.setTransform(dpr, 0, 0, dpr, 0, 0);
+          particles.length = 0;
+
+          for (let index = 0; index < particleCount; index += 1) {
+            particles.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: (Math.random() - 0.5) * 0.48,
+              vy: (Math.random() - 0.5) * 0.48,
+              phase: Math.random() * Math.PI * 2,
+              secondary: Math.random() > 0.7,
+            });
+          }
+        }
+
+        function drawFrame(timestamp) {
+          frameId = 0;
+          if (document.hidden) return;
+          if (timestamp - lastFrameTime < 32) {
+            frameId = window.requestAnimationFrame(drawFrame);
+            return;
+          }
+          lastFrameTime = timestamp;
+
+          context.clearRect(0, 0, width, height);
+          const lightMode =
+            document.documentElement.getAttribute("data-mode") === "light";
+          const themeStyles = getComputedStyle(document.documentElement);
+          const primaryRgb = themeStyles
+            .getPropertyValue("--motion-primary-rgb")
+            .trim();
+          const secondaryRgb = themeStyles
+            .getPropertyValue("--motion-secondary-rgb")
+            .trim();
+          const lineColor = themeStyles
+            .getPropertyValue("--motion-line-rgb")
+            .trim();
+          const primaryColor = themeStyles
+            .getPropertyValue("--motion-primary")
+            .trim();
+          const secondaryColor = themeStyles
+            .getPropertyValue("--motion-secondary")
+            .trim();
+          const maxLinkDistance = 178;
+
+          for (let index = 0; index < particles.length; index += 1) {
+            const particle = particles[index];
+            particle.x += particle.vx;
+            particle.y += particle.vy;
+            if (particle.x < -10) particle.x = width + 10;
+            if (particle.x > width + 10) particle.x = -10;
+            if (particle.y < -10) particle.y = height + 10;
+            if (particle.y > height + 10) particle.y = -10;
+
+            for (
+              let nextIndex = index + 1;
+              nextIndex < particles.length;
+              nextIndex += 1
+            ) {
+              const nextParticle = particles[nextIndex];
+              const distance = Math.hypot(
+                particle.x - nextParticle.x,
+                particle.y - nextParticle.y,
+              );
+              if (distance < maxLinkDistance) {
+                context.beginPath();
+                context.moveTo(particle.x, particle.y);
+                context.lineTo(nextParticle.x, nextParticle.y);
+                context.strokeStyle = `rgba(${lineColor}, ${
+                  (1 - distance / maxLinkDistance) * (lightMode ? 0.26 : 0.44)
+                })`;
+                context.lineWidth = 0.8;
+                context.stroke();
+              }
+            }
+
+            const pulse =
+              0.5 + 0.5 * Math.sin(timestamp / 680 + particle.phase);
+            context.beginPath();
+            context.arc(
+              particle.x,
+              particle.y,
+              1.6 + pulse * 1.4,
+              0,
+              Math.PI * 2,
+            );
+            context.fillStyle = particle.secondary
+              ? `rgba(${secondaryRgb}, ${0.65 + pulse * 0.3})`
+              : `rgba(${primaryRgb}, ${0.7 + pulse * 0.28})`;
+            context.shadowColor = particle.secondary
+              ? secondaryColor
+              : primaryColor;
+            context.shadowBlur = 12 + pulse * 10;
+            context.fill();
+            context.shadowBlur = 0;
+          }
+
+          frameId = window.requestAnimationFrame(drawFrame);
+        }
+
+        function handleVisibilityChange() {
+          if (document.hidden) {
+            window.cancelAnimationFrame(frameId);
+            frameId = 0;
+          } else if (!frameId) {
+            frameId = window.requestAnimationFrame(drawFrame);
+          }
+        }
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas, { passive: true });
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+        frameId = window.requestAnimationFrame(drawFrame);
+      }
+
+      setInterval(() => {
+        if (!charts.mse) return;
+        const nextVal = +(0.012 + Math.random() * 0.011).toFixed(3);
+        const dataArr = charts.mse.data.datasets[0].data;
+        dataArr.shift();
+        dataArr.push(nextVal);
+        charts.mse.update("none");
+      }, 2200);
+
+      window.addEventListener("DOMContentLoaded", () => {
+        lucide.createIcons();
+        updateThemePickerLabels();
+        syncThemePicker();
+        document.addEventListener("click", (event) => {
+          const switcher = document.getElementById("themeSwitcher");
+          if (!switcher.contains(event.target)) closeThemeMenu(false);
+        });
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape") closeThemeMenu(true);
+        });
+        renderDevicesTable();
+        initCharts();
+        initMotionCanvas();
+        splashTimeout = setTimeout(dismissSplash, 5600);
+      });
+    </script>
+  </body>
+</html>
